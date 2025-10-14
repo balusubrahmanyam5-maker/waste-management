@@ -7,8 +7,13 @@ type Prediction = {
 };
 
 let predictions: Prediction[] = [
-    { id: 'PRED-01', type: 'prediction', position: { lat: 13.0335 + 0.005, lng: 80.1730 + 0.005 }, status: 'High recyclable buildup expected in 24h.' },
-    { id: 'PRED-02', type: 'prediction', position: { lat: 13.0335 - 0.003, lng: 80.1730 - 0.004 }, status: 'Potential hazardous waste accumulation.' },
+    // Ramapuram Predictions
+    { id: 'PRED-01', type: 'prediction', position: { lat: 13.0335 + 0.005, lng: 80.1730 + 0.005 }, status: 'High recyclable buildup expected in 24h for Ramapuram.' },
+    { id: 'PRED-02', type: 'prediction', position: { lat: 13.0335 - 0.003, lng: 80.1730 - 0.004 }, status: 'Potential hazardous waste accumulation in Ramapuram.' },
+
+    // T. Nagar Predictions
+    { id: 'PRED-03', type: 'prediction', position: { lat: 13.040 + 0.002, lng: 80.237 + 0.003 }, status: 'High biodegradable waste volume expected near Panagal Park.' },
+    { id: 'PRED-04', type: 'prediction', position: { lat: 13.042, lng: 80.235 }, status: 'Increased plastic waste likely around shopping areas this weekend.' },
 ];
 
 export const mockRecentReports = [
