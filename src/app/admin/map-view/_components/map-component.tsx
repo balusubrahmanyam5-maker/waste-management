@@ -75,14 +75,19 @@ const TruckMarker = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
-        if (!map) return;
+        if (!map || !path || path.length === 0) return;
         const interval = setInterval(() => {
-            setIndex(prev => (prev + 1) % path.length);
-            setPosition(path[index]);
+            setIndex(prev => {
+                const nextIndex = (prev + 1) % path.length;
+                setPosition(path[nextIndex]);
+                return nextIndex;
+            });
         }, 2000); // Move every 2 seconds
 
         return () => clearInterval(interval);
-    }, [map, path, index]);
+    }, [map, path]);
+
+    if (!path || path.length === 0) return null;
 
     return (
         <AdvancedMarker position={position}>
@@ -98,7 +103,7 @@ const CollectionRoute = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
     const maps = useMapsLibrary('maps');
 
     useEffect(() => {
-        if (!map || !maps) return;
+        if (!map || !maps || !path) return;
         const polyline = new maps.Polyline({
             path: path,
             geodesic: true,
@@ -193,15 +198,27 @@ export function MapComponent() {
   }
 
   const mapsLibrary = useMapsLibrary('maps');
-  const currentDayData = useMemo(() => mockMapData.historicalData[dayIndex], [dayIndex]);
+  const currentDayData = useMemo(() => {
+    if (!selectedArea || !mockMapData[selectedArea as keyof typeof mockMapData]) {
+      return null;
+    }
+    return mockMapData[selectedArea as keyof typeof mockMapData].historicalData[dayIndex];
+  }, [dayIndex, selectedArea]);
   
   const heatmapData = useMemo(() => {
-    if (!mapsLibrary) return [];
+    if (!mapsLibrary || !currentDayData) return [];
     return currentDayData.hotspots.map(p => ({
         location: new mapsLibrary.LatLng(p.lat, p.lng),
         weight: p.weight
     }));
   }, [currentDayData, mapsLibrary]);
+
+  const collectionRoutePath = useMemo(() => {
+      if (!selectedArea || !mockMapData[selectedArea as keyof typeof mockMapData]) {
+          return [];
+      }
+      return mockMapData[selectedArea as keyof typeof mockMapData].collectionRoute;
+  }, [selectedArea]);
 
   const getBinColor = (status: string, fillLevel: number) => {
     if (status === 'Needs Maintenance') return '#dc2626'; // red-600
@@ -304,11 +321,11 @@ export function MapComponent() {
                      onClick={handleMapClick}
                    >
                     {heatmapData.length > 0 && <HeatmapLayer data={heatmapData} />}
-                    <CollectionRoute path={mockMapData.collectionRoute} />
-                    <TruckMarker path={mockMapData.collectionRoute} />
+                    {collectionRoutePath.length > 0 && <CollectionRoute path={collectionRoutePath} />}
+                    {collectionRoutePath.length > 0 && <TruckMarker path={collectionRoutePath} />}
                     
                     {/* Bins */}
-                    {currentDayData.bins.map(bin => (
+                    {currentDayData && currentDayData.bins.map(bin => (
                          <AdvancedMarker key={bin.id} position={bin.position}>
                            <div className="relative group">
                               <Trash2 className="w-6 h-6 text-white p-1 rounded-full shadow-md" style={{ backgroundColor: getBinColor(bin.status, bin.fillLevel) }} />
@@ -398,3 +415,5 @@ export function MapComponent() {
     </div>
   );
 }
+
+    
