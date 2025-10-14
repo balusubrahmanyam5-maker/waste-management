@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { Line, LineChart, XAxis, YAxis, Tooltip, Legend } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { mockWeeklyData } from '@/lib/data';
+import { mockWeeklyData, mockMapData } from '@/lib/data';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import { predictWasteType } from '@/ai/flows/waste-type-prediction';
 import type { WasteTypePredictionOutput } from '@/ai/flows/waste-type-prediction';
 import { Bot, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useRouter } from 'next/navigation';
 
 const chartConfigWeekly = {
   waste: {
@@ -32,11 +33,65 @@ const chartConfigWeekly = {
   },
 };
 
+const locations = {
+  "Tamil Nadu": {
+    "Chennai": {
+      "Ramapuram": { lat: 13.0335, lng: 80.1730 },
+      "T. Nagar": { lat: 13.040, lng: 80.237 },
+    },
+    "Coimbatore": {
+      "Gandhipuram": { lat: 11.018, lng: 76.969 },
+      "RS Puram": { lat: 11.005, lng: 76.945 },
+    }
+  },
+  "Maharashtra": {
+    "Mumbai": {
+      "Andheri": { lat: 19.119, lng: 72.847 },
+      "Dadar": { lat: 19.021, lng: 72.843 },
+    }
+  }
+};
+
 export default function AnalyticsPage() {
   const [isPending, startTransition] = useTransition();
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
   const [prediction, setPrediction] = useState<WasteTypePredictionOutput | null>(null);
   const [predictionError, setPredictionError] = useState<string | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (prediction && selectedLocation) {
+        // Find the coordinates for the selected location to place the marker
+        let coords = { lat: 0, lng: 0 };
+        Object.values(locations).forEach(districts => {
+            Object.values(districts).forEach(areas => {
+                if (areas[selectedLocation as keyof typeof areas]) {
+                    coords = areas[selectedLocation as keyof typeof areas];
+                }
+            });
+        });
+
+        const newPrediction = {
+            id: `PRED-${Date.now()}`,
+            position: { lat: coords.lat + 0.002, lng: coords.lng - 0.002 }, // Offset slightly to avoid overlap
+            status: `High ${prediction.wasteType} buildup predicted. Priority: ${prediction.priority}.`,
+        };
+
+        // Check if a prediction for this spot already exists to avoid duplicates
+        const existingIndex = mockMapData.predictions.findIndex(p => p.status.includes(selectedLocation));
+        if (existingIndex > -1) {
+            mockMapData.predictions[existingIndex] = newPrediction;
+        } else {
+            mockMapData.predictions.push(newPrediction);
+        }
+        
+        // Optional: Navigate to map view after a short delay
+        setTimeout(() => {
+            router.push(`/admin/map-view?location=${selectedLocation}`);
+        }, 2000);
+    }
+  }, [prediction, selectedLocation, router]);
+
 
   const handlePrediction = () => {
     if (!selectedLocation) return;
@@ -66,7 +121,7 @@ export default function AnalyticsPage() {
           <CardHeader>
             <CardTitle>Predictive Analytics & Trend Forecasting</CardTitle>
             <CardDescription>
-              Use machine learning to forecast waste generation trends based on historical and real-time data, helping municipalities plan efficient routes and anticipate high-demand areas.
+              Use machine learning to forecast waste generation trends. The forecast will also appear on the Map page.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -80,10 +135,6 @@ export default function AnalyticsPage() {
                   <SelectContent>
                     <SelectItem value="Ramapuram">Ramapuram</SelectItem>
                     <SelectItem value="T. Nagar">T. Nagar</SelectItem>
-                    <SelectItem value="Gandhipuram">Gandhipuram</SelectItem>
-                    <SelectItem value="RS Puram">RS Puram</SelectItem>
-                    <SelectItem value="Andheri">Andheri</SelectItem>
-                    <SelectItem value="Dadar">Dadar</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -126,6 +177,7 @@ export default function AnalyticsPage() {
                     <strong>Recommended Collection Priority:</strong>
                      <Badge className="ml-2 capitalize" variant={prediction.priority === 'high' ? 'destructive' : prediction.priority === 'medium' ? 'default' : 'secondary'}>{prediction.priority}</Badge>
                   </div>
+                  <p className="pt-2 text-xs">A new prediction marker has been added to the Map View.</p>
                 </AlertDescription>
               </Alert>
             )}

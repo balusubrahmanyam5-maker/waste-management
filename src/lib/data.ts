@@ -1,3 +1,16 @@
+
+type Prediction = {
+    id: string;
+    type?: string;
+    position: { lat: number; lng: number };
+    status: string;
+};
+
+let predictions: Prediction[] = [
+    { id: 'PRED-01', type: 'prediction', position: { lat: 13.0335 + 0.005, lng: 80.1730 + 0.005 }, status: 'High recyclable buildup expected in 24h.' },
+    { id: 'PRED-02', type: 'prediction', position: { lat: 13.0335 - 0.003, lng: 80.1730 - 0.004 }, status: 'Potential hazardous waste accumulation.' },
+];
+
 export const mockRecentReports = [
   { id: 'REP-001', category: 'Recyclable', status: 'Collected', location: 'Area_12', date: '2024-10-28' },
   { id: 'REP-002', category: 'Biodegradable', status: 'Pending', location: 'Downtown', date: '2024-10-28' },
@@ -85,10 +98,7 @@ const generateBins = (center: google.maps.LatLngLiteral, radius: number, count: 
 }
 
 export const mockMapData = {
-    predictions: [
-        { id: 'PRED-01', type: 'prediction', position: { lat: ramapuramCenter.lat + 0.005, lng: ramapuramCenter.lng + 0.005 }, status: 'High recyclable buildup expected in 24h.' },
-        { id: 'PRED-02', type: 'prediction', position: { lat: ramapuramCenter.lat - 0.003, lng: ramapuramCenter.lng - 0.004 }, status: 'Potential hazardous waste accumulation.' },
-    ],
+    predictions: predictions,
     collectionRoute: [
       { lat: 13.0385, lng: 80.1650 },
       { lat: 13.0380, lng: 80.1750 },
