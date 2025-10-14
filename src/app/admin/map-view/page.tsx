@@ -131,7 +131,7 @@ export default function MapViewPage() {
   
   const handleShowMap = () => {
     setMapVisible(true);
-  }
+  };
 
   return (
     <div className="space-y-8">
