@@ -164,14 +164,15 @@ export function MapComponent() {
                  </AlertDescription>
                </Alert>
              ) : (
-               <div className="h-[600px] w-full rounded-lg border">
+               <div className="h-[80vh] w-full rounded-lg border">
                  <APIProvider apiKey={apiKey}>
                    <Map
                      center={mapCenter}
                      zoom={zoom}
                      mapId="ecowise_live_map"
                      gestureHandling={'greedy'}
-                     disableDefaultUI={true}
+                     disableDefaultUI={false}
+                     fullscreenControl={true}
                    >
                     <AdvancedMarker position={mapCenter}>
                         <MapPinComponent />
