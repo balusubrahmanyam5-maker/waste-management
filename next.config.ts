@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {},
   allowedDevOrigins: [
-    'https://6000-firebase-studio-1760430965119.cluster-73qgvk7hjjadkrjeyexca5ivva.cloudworkstations.dev',
+    '6000-firebase-studio-1760430965119.cluster-73qgvk7hjjadkrjeyexca5ivva.cloudworkstations.dev',
   ],
   typescript: {
     ignoreBuildErrors: true,
