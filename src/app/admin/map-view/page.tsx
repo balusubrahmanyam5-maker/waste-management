@@ -9,42 +9,37 @@ import { MapPin } from 'lucide-react';
 
 const geoData = {
   states: [
-    { name: 'California', districts: [
-      { name: 'Los Angeles County', cities: [
-        { name: 'Los Angeles', areas: ['Downtown', 'Hollywood', 'Venice'] },
-        { name: 'Santa Monica', areas: ['Main Street', 'Mid-City'] }
+    { name: 'Maharashtra', districts: [
+      { name: 'Mumbai', cities: [
+        { name: 'Mumbai', areas: ['South Mumbai', 'Western Suburbs', 'Central Suburbs'] }
       ]},
-      { name: 'San Francisco County', cities: [
-        { name: 'San Francisco', areas: ['Mission District', 'SOMA', 'Haight-Ashbury'] }
+      { name: 'Pune', cities: [
+        { name: 'Pune', areas: ['Koregaon Park', 'Hinjewadi', 'Kothrud'] }
       ]}
     ]},
-    { name: 'Texas', districts: [
-      { name: 'Harris County', cities: [
-        { name: 'Houston', areas: ['Downtown', 'Midtown', 'Galleria'] }
+    { name: 'Karnataka', districts: [
+      { name: 'Bengaluru Urban', cities: [
+        { name: 'Bengaluru', areas: ['Koramangala', 'Indiranagar', 'Whitefield'] }
       ]},
-      { name: 'Travis County', cities: [
-        { name: 'Austin', areas: ['Downtown', 'South Congress', 'East Austin'] }
+      { name: 'Mysuru', cities: [
+        { name: 'Mysuru', areas: ['Yadavagiri', 'VV Mohalla'] }
       ]}
     ]},
-    { name: 'Florida', districts: [
-      { name: 'Miami-Dade County', cities: [
-        { name: 'Miami', areas: ['Downtown', 'Wynwood', 'South Beach'] },
-        { name: 'Miami Beach', areas: ['North Beach', 'Mid-Beach'] }
-      ]}
-    ]},
-    { name: 'State A', districts: [
-      { name: 'District A1', cities: [
-        { name: 'City A1a', areas: ['Area 1', 'Area 2'] },
-        { name: 'City A1b', areas: ['Area 3', 'Area 4'] }
+    { name: 'Delhi', districts: [
+      { name: 'New Delhi', cities: [
+        { name: 'New Delhi', areas: ['Connaught Place', 'Lutyens\' Delhi'] }
       ]},
-      { name: 'District A2', cities: [
-        { name: 'City A2a', areas: ['Area 5', 'Area 6'] }
+      { name: 'South Delhi', cities: [
+        { name: 'New Delhi', areas: ['Hauz Khas', 'Saket'] }
       ]}
     ]},
-    { name: 'State B', districts: [
-      { name: 'District B1', cities: [
-        { name: 'City B1a', areas: ['Area 7', 'Area 8'] }
-      ]}
+    { name: 'Tamil Nadu', districts: [
+        { name: 'Chennai', cities: [
+            { name: 'Chennai', areas: ['T. Nagar', 'Adyar', 'Velachery'] }
+        ]},
+        { name: 'Coimbatore', cities: [
+            { name: 'Coimbatore', areas: ['Gandhipuram', 'RS Puram'] }
+        ]}
     ]}
   ]
 };
