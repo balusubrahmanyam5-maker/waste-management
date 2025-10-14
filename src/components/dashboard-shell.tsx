@@ -59,8 +59,8 @@ export function DashboardShell({ children, navItems, userName, userRole }: Dashb
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
-                  <Link href={item.href} legacyBehavior passHref>
-                    <SidebarMenuButton isActive={item.active} tooltip={item.label}>
+                  <Link href={item.href} passHref>
+                    <SidebarMenuButton as="a" isActive={item.active} tooltip={item.label}>
                       {item.icon}
                       <span>{item.label}</span>
                     </SidebarMenuButton>
@@ -110,7 +110,7 @@ function UserNav({ userName, userRole, avatarUrl }: { userName: string; userRole
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <Link href="/login" passHref>
-          <DropdownMenuItem>
+          <DropdownMenuItem as="a">
             <LogOut className="mr-2 h-4 w-4" />
             <span>Log out</span>
           </DropdownMenuItem>
