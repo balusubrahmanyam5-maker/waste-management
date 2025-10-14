@@ -4,78 +4,80 @@
 
 @layer base {
   :root {
-    --background: 82 48% 96%;
-    --foreground: 123 44% 15%;
-    --card: 82 48% 99%;
-    --card-foreground: 123 44% 15%;
-    --popover: 82 48% 99%;
-    --popover-foreground: 123 44% 15%;
-    --primary: 123 44% 39%;
-    --primary-foreground: 82 48% 98%;
-    --secondary: 123 30% 88%;
-    --secondary-foreground: 123 44% 25%;
-    --muted: 123 30% 92%;
-    --muted-foreground: 123 25% 45%;
-    --accent: 28 100% 45%;
+    --background: 220 20% 96%;
+    --foreground: 220 10% 15%;
+    --card: 220 20% 100%;
+    --card-foreground: 220 10% 15%;
+    --popover: 220 20% 100%;
+    --popover-foreground: 220 10% 15%;
+    --primary: 210 90% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 90%;
+    --secondary-foreground: 215 20% 25%;
+    --muted: 215 30% 94%;
+    --muted-foreground: 215 25% 45%;
+    --accent: 250 90% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 123 20% 85%;
-    --input: 123 20% 90%;
-    --ring: 123 44% 39%;
+    --border: 215 20% 88%;
+    --input: 215 20% 92%;
+    --ring: 210 90% 50%;
     --radius: 0.5rem;
-    --chart-1: 123 44% 39%;
-    --chart-2: 28 100% 45%;
-    --chart-3: 173 58% 39%;
+
+    --chart-1: 210 80% 55%;
+    --chart-2: 28 100% 60%;
+    --chart-3: 173 58% 45%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     
-    /* Custom sidebar colors for EcoWise */
-    --sidebar-background: 123 44% 12%;
-    --sidebar-foreground: 123 15% 80%;
-    --sidebar-primary: 82 48% 96%; /* Light Sage */
-    --sidebar-primary-foreground: 123 44% 15%; /* Dark Green */
-    --sidebar-accent: 123 44% 22%;
+    /* Custom sidebar colors */
+    --sidebar-background: 220 15% 11%;
+    --sidebar-foreground: 215 20% 75%;
+    --sidebar-primary: 210 90% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 123 44% 20%;
-    --sidebar-ring: 28 100% 45%; /* Earthy Orange */
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 250 90% 60%;
   }
 
   .dark {
-    --background: 123 20% 5%;
-    --foreground: 123 15% 85%;
-    --card: 123 20% 8%;
-    --card-foreground: 123 15% 85%;
-    --popover: 123 20% 8%;
-    --popover-foreground: 123 15% 85%;
-    --primary: 123 44% 39%;
-    --primary-foreground: 82 48% 98%;
-    --secondary: 123 44% 22%;
+    --background: 220 15% 10%;
+    --foreground: 215 15% 85%;
+    --card: 220 15% 15%;
+    --card-foreground: 215 15% 85%;
+    --popover: 220 15% 15%;
+    --popover-foreground: 215 15% 85%;
+    --primary: 210 90% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 25%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 123 44% 22%;
-    --muted-foreground: 123 15% 65%;
-    --accent: 28 100% 45%;
+    --muted: 220 15% 25%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 250 90% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 123 44% 22%;
-    --input: 123 44% 22%;
-    --ring: 123 44% 39%;
-    --chart-1: 123 44% 39%;
-    --chart-2: 28 100% 45%;
-    --chart-3: 173 58% 39%;
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 210 90% 50%;
+    
+    --chart-1: 210 80% 55%;
+    --chart-2: 28 100% 60%;
+    --chart-3: 173 58% 45%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
 
     /* Custom sidebar colors for EcoWise Dark */
-    --sidebar-background: 123 20% 5%;
-    --sidebar-foreground: 123 15% 80%;
-    --sidebar-primary: 82 48% 96%; /* Light Sage */
-    --sidebar-primary-foreground: 123 44% 15%; /* Dark Green */
-    --sidebar-accent: 123 44% 22%;
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 215 20% 75%;
+    --sidebar-primary: 210 90% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 22%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 123 44% 20%;
-    --sidebar-ring: 28 100% 45%; /* Earthy Orange */
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 250 90% 60%;
   }
 }
 
