@@ -2,17 +2,9 @@
 
 import Link from 'next/link';
 import { EcoWiseLogo } from '@/components/icons';
-import { useEffect, useState } from 'react';
 import { LoginForm } from './_components/login-form';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Card } from '@/components/ui/card';
 
 export default function LoginPage() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-background p-4">
@@ -24,16 +16,7 @@ export default function LoginPage() {
           <h1 className="text-3xl font-bold font-headline">Welcome to EcoWise</h1>
           <p className="text-muted-foreground">Sign in to manage and report waste.</p>
         </div>
-        {isClient ? (
-          <LoginForm />
-        ) : (
-          <Card>
-            <div className="p-6 space-y-6">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-            </div>
-          </Card>
-        )}
+        <LoginForm />
         <p className="mt-4 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link href="#" className="underline underline-offset-4 hover:text-primary" prefetch={false}>
