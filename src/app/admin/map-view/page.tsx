@@ -124,7 +124,7 @@ export default function MapViewPage() {
     setSelectedArea(areaName);
      if (areaCoords[areaName]) {
       setMapCenter(areaCoords[areaName]);
-      setZoom(15);
+      setZoom(16);
     }
     setMapVisible(false);
   };
@@ -215,7 +215,7 @@ export default function MapViewPage() {
                    <Map
                      center={mapCenter}
                      zoom={zoom}
-                     mapId="ecowise-map"
+                     mapId="ecowise-map-1"
                    >
                      <Marker position={mapCenter} />
                    </Map>
