@@ -1,13 +1,28 @@
 
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import useStateWithCallback from 'use-state-with-callback';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { APIProvider, Map, AdvancedMarker, Pin as MapPinComponent } from '@vis.gl/react-google-maps';
+import {
+  APIProvider,
+  Map,
+  AdvancedMarker,
+  Pin,
+  useMap,
+  useMapsLibrary
+} from '@vis.gl/react-google-maps';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { AlertCircle, MapPin } from 'lucide-react';
+import { AlertCircle, MapPin, Trash2, Route, Wind, Clock, User, Pin as PinIcon, Bot } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
+import { mockMapData } from '@/lib/data';
+import { Slider } from '@/components/ui/slider';
+import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
 const locations = {
   "Tamil Nadu": {
@@ -32,6 +47,77 @@ type States = keyof typeof locations;
 type Districts<T extends States> = keyof (typeof locations)[T];
 type Areas<T extends States, U extends Districts<T>> = keyof (typeof locations)[T][U];
 
+// --- Sub-Components for the Map ---
+
+const HeatmapLayer = ({ data }: { data: google.maps.visualization.WeightedLocation[] }) => {
+    const map = useMap();
+    const visualization = useMapsLibrary('visualization');
+    
+    useEffect(() => {
+        if (!map || !visualization) return;
+
+        const heatmap = new visualization.HeatmapLayer({
+            data: data,
+            map: map,
+            radius: 40,
+            opacity: 0.8
+        });
+
+        return () => {
+            heatmap.setMap(null);
+        };
+    }, [map, visualization, data]);
+
+    return null;
+};
+
+const TruckMarker = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
+    const map = useMap();
+    const [position, setPosition] = useState(path[0]);
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        if (!map) return;
+        const interval = setInterval(() => {
+            setIndex(prev => (prev + 1) % path.length);
+            setPosition(path[index]);
+        }, 2000); // Move every 2 seconds
+
+        return () => clearInterval(interval);
+    }, [map, path, index]);
+
+    return (
+        <AdvancedMarker position={position}>
+            <div className="p-2 bg-primary rounded-full shadow-lg">
+                <Trash2 className="w-5 h-5 text-primary-foreground" />
+            </div>
+        </AdvancedMarker>
+    );
+};
+
+const CollectionRoute = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
+    const map = useMap();
+    const core = useMapsLibrary('core');
+
+    useEffect(() => {
+        if (!map || !core) return;
+        const polyline = new core.Polyline({
+            path: path,
+            geodesic: true,
+            strokeColor: '#E65100',
+            strokeOpacity: 0.8,
+            strokeWeight: 4,
+            map: map,
+        });
+
+        return () => polyline.setMap(null);
+    }, [map, core, path]);
+
+    return null;
+}
+
+// --- Main Map Component ---
+
 export function MapComponent() {
   const [selectedState, setSelectedState] = useState<States | null>(null);
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
@@ -43,8 +129,13 @@ export function MapComponent() {
   const [mapVisible, setMapVisible] = useState(false);
   const [mapCenter, setMapCenter] = useState({ lat: 20.5937, lng: 78.9629 });
   const [zoom, setZoom] = useState(5);
+  const [dayIndex, setDayIndex] = useState(0);
+
+  const [userReports, setUserReports] = useStateWithCallback<google.maps.LatLngLiteral[]>([]);
+  const [activeReport, setActiveReport] = useState<google.maps.LatLngLiteral | null>(null);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAP_ID || "ecowise_live_map";
 
   useEffect(() => {
     if (selectedState) {
@@ -84,18 +175,44 @@ export function MapComponent() {
     setMapCenter({ lat: 20.5937, lng: 78.9629 });
     setZoom(5);
   };
+  
+  const handleMapClick = (e: google.maps.MapMouseEvent) => {
+    if (!e.latLng) return;
+    const newReportLocation = { lat: e.latLng.lat(), lng: e.latLng.lng() };
+    setUserReports(prev => [...prev, newReportLocation], () => {
+        setActiveReport(newReportLocation);
+    });
+  }
+
+  const submitReport = () => {
+    console.log("Report submitted for location:", activeReport);
+    setActiveReport(null);
+  }
+
+  const currentDayData = useMemo(() => mockMapData.historicalData[dayIndex], [dayIndex]);
+  const heatmapData = useMemo(() => currentDayData.hotspots.map(p => ({
+      location: new google.maps.LatLng(p.lat, p.lng),
+      weight: p.weight
+  })), [currentDayData]);
+
+  const getBinColor = (status: string, fillLevel: number) => {
+    if (status === 'Needs Maintenance') return 'bg-red-500';
+    if (fillLevel > 85) return 'bg-orange-500';
+    if (status === 'Collection Soon') return 'bg-yellow-500';
+    return 'bg-green-500';
+  }
 
   return (
     <div className="space-y-6">
        <Card>
         <CardHeader>
             <CardTitle>Location Selector</CardTitle>
-            <CardDescription>Select a location to view the waste management map.</CardDescription>
+            <CardDescription>Select a location to view the live waste management map.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-end">
                 <div className="space-y-2">
-                    <label htmlFor="state-select" className="text-sm font-medium">State</label>
+                    <Label htmlFor="state-select">State</Label>
                     <Select onValueChange={(value) => setSelectedState(value as States)} value={selectedState || ''} disabled={mapVisible}>
                         <SelectTrigger id="state-select">
                             <SelectValue placeholder="Select State" />
@@ -108,7 +225,7 @@ export function MapComponent() {
                     </Select>
                 </div>
                  <div className="space-y-2">
-                    <label htmlFor="district-select" className="text-sm font-medium">District</label>
+                    <Label htmlFor="district-select">District</Label>
                     <Select onValueChange={setSelectedDistrict} value={selectedDistrict || ''} disabled={!selectedState || mapVisible}>
                         <SelectTrigger id="district-select">
                             <SelectValue placeholder="Select District" />
@@ -121,7 +238,7 @@ export function MapComponent() {
                     </Select>
                 </div>
                  <div className="space-y-2">
-                    <label htmlFor="area-select" className="text-sm font-medium">Area</label>
+                    <Label htmlFor="area-select">Area</Label>
                     <Select onValueChange={setSelectedArea} value={selectedArea || ''} disabled={!selectedDistrict || mapVisible}>
                         <SelectTrigger id="area-select">
                             <SelectValue placeholder="Select Area" />
@@ -147,10 +264,14 @@ export function MapComponent() {
       {mapVisible && selectedArea ? (
          <Card>
            <CardHeader>
-            <div className="flex justify-between items-start">
+            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
                 <div>
-                    <CardTitle>Map for {selectedArea}</CardTitle>
-                    <CardDescription>Live data visualization for waste collection in {selectedArea}, {selectedDistrict}, {selectedState}.</CardDescription>
+                    <CardTitle>Live Map for {selectedArea}</CardTitle>
+                    <CardDescription>Live data for {selectedArea}, {selectedDistrict}, {selectedState}. Day: {dayIndex + 1}</CardDescription>
+                </div>
+                 <div className="w-full md:w-1/3 space-y-2">
+                    <Label>Time Travel Simulation (7 days)</Label>
+                    <Slider value={[dayIndex]} onValueChange={([val]) => setDayIndex(val)} max={6} step={1} />
                 </div>
             </div>
            </CardHeader>
@@ -165,18 +286,54 @@ export function MapComponent() {
                </Alert>
              ) : (
                <div className="h-[80vh] w-full rounded-lg border">
-                 <APIProvider apiKey={apiKey}>
+                 <APIProvider apiKey={apiKey} libraries={['visualization']}>
                    <Map
                      center={mapCenter}
                      zoom={zoom}
-                     mapId="ecowise_live_map"
+                     mapId={mapId}
                      gestureHandling={'greedy'}
                      disableDefaultUI={false}
-                     fullscreenControl={true}
+                     onClick={handleMapClick}
                    >
-                    <AdvancedMarker position={mapCenter}>
-                        <MapPinComponent />
-                    </AdvancedMarker>
+                    <HeatmapLayer data={heatmapData} />
+                    <CollectionRoute path={mockMapData.collectionRoute} />
+                    <TruckMarker path={mockMapData.collectionRoute} />
+                    
+                    {/* Bins */}
+                    {currentDayData.bins.map(bin => (
+                         <AdvancedMarker key={bin.id} position={bin.position}>
+                           <div className="relative group">
+                              <Trash2 className="w-6 h-6 text-white p-1 rounded-full shadow-md" style={{ backgroundColor: getBinColor(bin.status, bin.fillLevel).replace('bg-', '').replace('-500', '') }} />
+                              <div className="absolute bottom-full mb-2 w-48 bg-background p-2 rounded-md shadow-lg text-xs hidden group-hover:block">
+                                  <p className="font-bold">{bin.id}</p>
+                                  <p>Fill Level: <Badge variant="secondary">{bin.fillLevel}%</Badge></p>
+                                  <p>Status: {bin.status}</p>
+                                  <p>Last Collection: {bin.lastCollection}</p>
+                              </div>
+                           </div>
+                         </AdvancedMarker>
+                    ))}
+
+                    {/* AI Predictions */}
+                    {mockMapData.predictions.map(p => (
+                         <AdvancedMarker key={p.id} position={p.position}>
+                           <div className="relative group">
+                             <Bot className="w-7 h-7 text-accent p-1 bg-background rounded-full border-2 border-accent" />
+                             <div className="absolute bottom-full mb-2 w-48 bg-background p-2 rounded-md shadow-lg text-xs hidden group-hover:block">
+                                  <p className="font-bold text-accent">AI Prediction</p>
+                                  <p>{p.status}</p>
+                              </div>
+                           </div>
+                         </AdvancedMarker>
+                    ))}
+
+                    {/* User-added Reports */}
+                    {userReports.map((report, index) => (
+                         <AdvancedMarker key={`report-${index}`} position={report}>
+                            <Pin background={"#FF0000"} glyphColor={"#FFFFFF"} borderColor={"#FF0000"} />
+                         </AdvancedMarker>
+                    ))}
+
                    </Map>
                  </APIProvider>
                </div>
@@ -193,6 +350,43 @@ export function MapComponent() {
             </CardContent>
          </Card>
       )}
+
+      <Dialog open={!!activeReport} onOpenChange={(open) => !open && setActiveReport(null)}>
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>Report a New Issue</DialogTitle>
+                <DialogDescription>
+                    Provide details about the issue at the selected location.
+                </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                    <Label htmlFor="report-type">Issue Type</Label>
+                    <Select defaultValue="overflow">
+                        <SelectTrigger id="report-type">
+                            <SelectValue placeholder="Select issue type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="overflow">Bin Overflow</SelectItem>
+                            <SelectItem value="missed">Missed Pickup</SelectItem>
+                            <SelectItem value="illegal">Illegal Dumping</SelectItem>
+                            <SelectItem value="damage">Damaged Bin</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="report-notes">Additional Notes</Label>
+                    <Textarea id="report-notes" placeholder="e.g., 'Large pile of cardboard next to the bin.'" />
+                </div>
+            </div>
+            <div className="flex justify-end gap-2">
+                <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                </DialogClose>
+                <Button onClick={submitReport}>Submit Report</Button>
+            </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
