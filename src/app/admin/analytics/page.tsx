@@ -78,9 +78,12 @@ export default function AnalyticsPage() {
                     <SelectValue placeholder="Select an Area to Forecast" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Area_12">Area_12 (Industrial)</SelectItem>
-                    <SelectItem value="Downtown">Downtown (Commercial)</SelectItem>
-                    <SelectItem value="Suburbia">Suburbia (Residential)</SelectItem>
+                    <SelectItem value="Ramapuram">Ramapuram</SelectItem>
+                    <SelectItem value="T. Nagar">T. Nagar</SelectItem>
+                    <SelectItem value="Gandhipuram">Gandhipuram</SelectItem>
+                    <SelectItem value="RS Puram">RS Puram</SelectItem>
+                    <SelectItem value="Andheri">Andheri</SelectItem>
+                    <SelectItem value="Dadar">Dadar</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
