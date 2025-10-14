@@ -7,7 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
 import { AlertCircle, MapPin, Trash2, Route, Wind, Clock, User, Pin, Bot } from 'lucide-react';
-import { APIProvider, Map, AdvancedMarker, Pin as MapPinComponent, InfoWindow, Polyline, HeatmapLayer } from '@vis.gl/react-google-maps';
+import { APIProvider, Map, AdvancedMarker, Pin as MapPinComponent, InfoWindow } from '@vis.gl/react-google-maps';
+import { Polyline } from '@/components/ui/polyline';
+import { HeatmapLayer } from '@/components/ui/heatmap-layer';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
@@ -48,7 +50,7 @@ export default function MapViewPage() {
   
   const [mapVisible, setMapVisible] = useState(false);
   const [mapCenter, setMapCenter] = useState({ lat: 20.5937, lng: 78.9629 });
-  const [zoom, setZoom] = useState(5);
+  const [zoom, setZoom] = useState(16);
   const [timeSliderValue, setTimeSliderValue] = useState([7]);
 
   const [activeMarker, setActiveMarker] = useState<MarkerData | null>(null);
