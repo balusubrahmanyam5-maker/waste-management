@@ -219,15 +219,15 @@ export default function AnalyticsPage() {
                  <p className="text-muted-foreground">Heatmap visualization would appear here.</p>
                  <div className="mt-4 flex justify-center gap-4">
                     <div className="text-center">
-                        <p className="font-bold text-lg">Area_12</p>
+                        <p className="font-bold text-lg">Ramapuram</p>
                         <p className="text-sm text-destructive">High Activity</p>
                     </div>
                     <div className="text-center">
-                        <p className="font-bold text-lg">Downtown</p>
+                        <p className="font-bold text-lg">T. Nagar</p>
                         <p className="text-sm text-accent">Medium Activity</p>
                     </div>
                      <div className="text-center">
-                        <p className="font-bold text-lg">Suburbia</p>
+                        <p className="font-bold text-lg">Guindy</p>
                         <p className="text-sm text-primary">Low Activity</p>
                     </div>
                  </div>
