@@ -95,11 +95,11 @@ const TruckMarker = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
 
 const CollectionRoute = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
     const map = useMap();
-    const core = useMapsLibrary('core');
+    const maps = useMapsLibrary('maps');
 
     useEffect(() => {
-        if (!map || !core) return;
-        const polyline = new core.Polyline({
+        if (!map || !maps) return;
+        const polyline = new maps.Polyline({
             path: path,
             geodesic: true,
             strokeColor: '#E65100',
@@ -109,7 +109,7 @@ const CollectionRoute = ({ path }: { path: google.maps.LatLngLiteral[] }) => {
         });
 
         return () => polyline.setMap(null);
-    }, [map, core, path]);
+    }, [map, maps, path]);
 
     return null;
 }
@@ -398,5 +398,3 @@ export function MapComponent() {
     </div>
   );
 }
-
-    
