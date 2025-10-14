@@ -5,8 +5,9 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
-import { MapPin } from 'lucide-react';
+import { AlertCircle, MapPin } from 'lucide-react';
 import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 const geoData = {
   states: [
@@ -59,21 +60,6 @@ const geoData = {
             { name: 'Vijayawada', areas: ['Bhavanipuram', 'Gollapudi', 'Gunadala'], coords: { lat: 16.5062, lng: 80.6480 } }
         ]}
     ]},
-    { name: 'California', districts: [
-        { name: 'Los Angeles', cities: [
-            { name: 'Los Angeles', areas: ['Downtown', 'Hollywood', 'Santa Monica'], coords: { lat: 34.0522, lng: -118.2437 } }
-        ]}
-    ]},
-    { name: 'Texas', districts: [
-        { name: 'Harris', cities: [
-            { name: 'Houston', areas: ['Downtown', 'Galleria', 'Midtown'], coords: { lat: 29.7604, lng: -95.3698 } }
-        ]}
-    ]},
-    { name: 'Florida', districts: [
-        { name: 'Miami-Dade', cities: [
-            { name: 'Miami', areas: ['Downtown', 'South Beach', 'Wynwood'], coords: { lat: 25.7617, lng: -80.1918 } }
-        ]}
-    ]}
   ]
 };
 
@@ -94,6 +80,8 @@ export default function MapViewPage() {
   const [mapVisible, setMapVisible] = useState(false);
   const [mapCenter, setMapCenter] = useState({ lat: 20.5937, lng: 78.9629 });
   const [zoom, setZoom] = useState(5);
+
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
   const handleStateChange = (stateName: string) => {
     const state = geoData.states.find(s => s.name === stateName);
@@ -207,25 +195,35 @@ export default function MapViewPage() {
       </Card>
       
       {mapVisible && selectedArea && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Map for {selectedArea}</CardTitle>
-            <CardDescription>Waste hotspot visualization for the selected area.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[500px] w-full rounded-lg border">
-                <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}>
-                    <Map
-                        center={mapCenter}
-                        zoom={zoom}
-                        mapId="ecowise-map"
-                    >
-                        <Marker position={mapCenter} />
-                    </Map>
-                </APIProvider>
-            </div>
-          </CardContent>
-        </Card>
+         <Card>
+           <CardHeader>
+             <CardTitle>Map for {selectedArea}</CardTitle>
+             <CardDescription>Waste hotspot visualization for the selected area.</CardDescription>
+           </CardHeader>
+           <CardContent>
+             {!apiKey ? (
+               <Alert variant="destructive">
+                 <AlertCircle className="h-4 w-4" />
+                 <AlertTitle>Google Maps API Key is Missing</AlertTitle>
+                 <AlertDescription>
+                   Please add your Google Maps API key to the <code>.env</code> file as <code>NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> to enable map functionality.
+                 </AlertDescription>
+               </Alert>
+             ) : (
+               <div className="h-[500px] w-full rounded-lg border">
+                 <APIProvider apiKey={apiKey}>
+                   <Map
+                     center={mapCenter}
+                     zoom={zoom}
+                     mapId="ecowise-map"
+                   >
+                     <Marker position={mapCenter} />
+                   </Map>
+                 </APIProvider>
+               </div>
+             )}
+           </CardContent>
+         </Card>
       )}
     </div>
   );
