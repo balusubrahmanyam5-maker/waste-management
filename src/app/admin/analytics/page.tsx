@@ -1,3 +1,5 @@
+'use client';
+
 import { Bar, BarChart, Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { mockWeeklyData, mockWorkerPerformance } from '@/lib/data';
