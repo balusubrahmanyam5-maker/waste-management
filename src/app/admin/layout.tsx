@@ -4,7 +4,7 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import { DashboardShell } from '@/components/dashboard-shell';
-import { BarChart, LayoutDashboard, Map, Trash2 } from 'lucide-react';
+import { BarChart, LayoutDashboard, Map, Trash2, Users } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,6 +27,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       label: 'Analytics',
       icon: <BarChart className="h-4 w-4" />,
       active: pathname === '/admin/analytics',
+    },
+    {
+      href: '/admin/worker-performance',
+      label: 'Worker Performance',
+      icon: <Users className="h-4 w-4" />,
+      active: pathname === '/admin/worker-performance',
     },
     {
       href: '/admin/map-view',

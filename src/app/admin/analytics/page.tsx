@@ -2,9 +2,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Bar, BarChart, Line, LineChart, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import { Line, LineChart, XAxis, YAxis, Tooltip, Legend } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { mockWeeklyData, mockWorkerPerformance } from '@/lib/data';
+import { mockWeeklyData } from '@/lib/data';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
@@ -31,14 +31,6 @@ const chartConfigWeekly = {
     color: "hsl(var(--destructive))",
   },
 };
-
-const chartConfigWorker = {
-  tasks: {
-    label: "Tasks Completed",
-    color: "hsl(var(--chart-1))",
-  },
-};
-
 
 export default function AnalyticsPage() {
   const [isPending, startTransition] = useTransition();
@@ -161,27 +153,6 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Worker Performance</CardTitle>
-            <CardDescription>Number of tasks completed by each worker this week.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ChartContainer config={chartConfigWorker} className="h-96 w-full">
-              <BarChart data={mockWorkerPerformance} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                <XAxis type="number" />
-                <YAxis dataKey="name" type="category" width={80} />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="dot" />}
-                />
-                <Legend />
-                <Bar dataKey="tasks" fill="var(--color-tasks)" radius={4} />
-              </BarChart>
-            </ChartContainer>
-          </CardContent>
-        </Card>
-
          <Card>
           <CardHeader>
             <CardTitle>Waste Hotspot Heatmap</CardTitle>
@@ -212,5 +183,3 @@ export default function AnalyticsPage() {
     </div>
   );
 }
-
-    
