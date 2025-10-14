@@ -192,11 +192,16 @@ export function MapComponent() {
     setActiveReport(null);
   }
 
+  const mapsLibrary = useMapsLibrary('maps');
   const currentDayData = useMemo(() => mockMapData.historicalData[dayIndex], [dayIndex]);
-  const heatmapData = useMemo(() => currentDayData.hotspots.map(p => ({
-      location: new google.maps.LatLng(p.lat, p.lng),
-      weight: p.weight
-  })), [currentDayData]);
+  
+  const heatmapData = useMemo(() => {
+    if (!mapsLibrary) return [];
+    return currentDayData.hotspots.map(p => ({
+        location: new mapsLibrary.LatLng(p.lat, p.lng),
+        weight: p.weight
+    }));
+  }, [currentDayData, mapsLibrary]);
 
   const getBinColor = (status: string, fillLevel: number) => {
     if (status === 'Needs Maintenance') return '#dc2626'; // red-600
@@ -289,7 +294,7 @@ export function MapComponent() {
                </Alert>
              ) : (
                <div className="h-[70vh] w-full rounded-lg border">
-                 <APIProvider apiKey={apiKey} libraries={['visualization']}>
+                 <APIProvider apiKey={apiKey} libraries={['visualization', 'maps']}>
                    <Map
                      center={mapCenter}
                      zoom={zoom}
@@ -298,7 +303,7 @@ export function MapComponent() {
                      disableDefaultUI={false}
                      onClick={handleMapClick}
                    >
-                    <HeatmapLayer data={heatmapData} />
+                    {heatmapData.length > 0 && <HeatmapLayer data={heatmapData} />}
                     <CollectionRoute path={mockMapData.collectionRoute} />
                     <TruckMarker path={mockMapData.collectionRoute} />
                     
