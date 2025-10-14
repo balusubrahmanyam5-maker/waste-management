@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Award, CheckCircle2, Clock, HelpCircle, Trash2, ArrowRight } from "lucide-react";
+import { Award, CheckCircle2, Clock, HelpCircle, Trash2, ArrowRight, FileText } from "lucide-react";
 import { mockUserReports } from "@/lib/data";
 
 export default function CitizenDashboardPage() {
