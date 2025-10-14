@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
-import { MapPin } from 'lucide-react';
+import { MapPin, Globe } from 'lucide-react';
 import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
 
 const geoData = {
@@ -82,7 +82,16 @@ const areaCoords: { [key: string]: { lat: number; lng: number } } = {
     // Add other specific area coordinates here
 };
 
+const languages = [
+    { code: 'en', name: 'English' },
+    { code: 'ta', name: 'Tamil' },
+    { code: 'hi', name: 'Hindi' },
+    { code: 'te', name: 'Telugu' },
+    { code: 'kn', name: 'Kannada' },
+];
+
 export default function MapViewPage() {
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
   const [selectedState, setSelectedState] = useState<string | null>(null);
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
@@ -94,6 +103,10 @@ export default function MapViewPage() {
   const [mapVisible, setMapVisible] = useState(false);
   const [mapCenter, setMapCenter] = useState({ lat: 20.5937, lng: 78.9629 });
   const [zoom, setZoom] = useState(5);
+
+  const handleLanguageChange = (languageCode: string) => {
+    setSelectedLanguage(languageCode);
+  }
 
   const handleStateChange = (stateName: string) => {
     const state = geoData.states.find(s => s.name === stateName);
@@ -152,11 +165,22 @@ export default function MapViewPage() {
       <Card>
         <CardHeader>
           <CardTitle>Location Selector</CardTitle>
-          <CardDescription>Select a location to view waste data on the map.</CardDescription>
+          <CardDescription>Select a language and location to view waste data on the map.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Select onValueChange={handleStateChange}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <Select onValueChange={handleLanguageChange}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select Language" />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map(lang => (
+                  <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <Select onValueChange={handleStateChange} disabled={!selectedLanguage}>
               <SelectTrigger>
                 <SelectValue placeholder="Select State" />
               </SelectTrigger>
