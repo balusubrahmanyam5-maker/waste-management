@@ -17,11 +17,11 @@ let predictions: Prediction[] = [
 ];
 
 export const mockRecentReports = [
-  { id: 'REP-001', category: 'Recyclable', status: 'Collected', location: 'Area_12', date: '2024-10-28' },
-  { id: 'REP-002', category: 'Biodegradable', status: 'Pending', location: 'Downtown', date: '2024-10-28' },
-  { id: 'REP-003', category: 'Hazardous', status: 'Pending', location: 'Suburbia', date: '2024-10-27' },
-  { id: 'REP-004', category: 'Recyclable', status: 'In Progress', location: 'Area_12', date: '2024-10-27' },
-  { id: 'REP-005', category: 'Recyclable', status: 'Collected', location: 'Industrial Park', date: '2024-10-26' },
+  { id: 'REP-001', category: 'Recyclable', status: 'Collected', location: 'Ramapuram', date: '2024-10-28' },
+  { id: 'REP-002', category: 'Biodegradable', status: 'Pending', location: 'T. Nagar', date: '2024-10-28' },
+  { id: 'REP-003', category: 'Hazardous', status: 'Pending', location: 'Guindy', date: '2024-10-27' },
+  { id: 'REP-004', category: 'Recyclable', status: 'In Progress', location: 'Ramapuram', date: '2024-10-27' },
+  { id: 'REP-005', category: 'Recyclable', status: 'Collected', location: 'T. Nagar', date: '2024-10-26' },
 ];
 
 export const mockUserReports = [
@@ -35,9 +35,9 @@ export const mockUserReports = [
 
 export const mockWasteReports = [
   ...mockRecentReports.map(r => ({ ...r, user: { name: 'John Doe' } })),
-  { id: 'REP-006', user: { name: 'Jane Smith' }, category: 'Biodegradable', status: 'Collected', location: 'Downtown', date: '2024-10-26' },
-  { id: 'REP-007', user: { name: 'Peter Jones' }, category: 'Recyclable', status: 'Pending', location: 'Area_12', date: '2024-10-28' },
-  { id: 'REP-008', user: { name: 'Mary Jane' }, category: 'Hazardous', status: 'Collected', location: 'Suburbia', date: '2024-10-25' },
+  { id: 'REP-006', user: { name: 'Jane Smith' }, category: 'Biodegradable', status: 'Collected', location: 'T. Nagar', date: '2024-10-26' },
+  { id: 'REP-007', user: { name: 'Peter Jones' }, category: 'Recyclable', status: 'Pending', location: 'Ramapuram', date: '2024-10-28' },
+  { id: 'REP-008', user: { name: 'Mary Jane' }, category: 'Hazardous', status: 'Collected', location: 'Guindy', date: '2024-10-25' },
 ];
 
 export const mockWorkers = [
@@ -66,6 +66,7 @@ export const mockWorkerPerformance = [
 
 // Mock data for the advanced map
 const ramapuramCenter = { lat: 13.0335, lng: 80.1730 };
+const tNagarCenter = { lat: 13.040, lng: 80.237 };
 
 const generateRandomPoints = (center: google.maps.LatLngLiteral, radius: number, count: number) => {
     const points = [];
@@ -88,7 +89,7 @@ const generateBins = (center: google.maps.LatLngLiteral, radius: number, count: 
         const angle = (i / count) * 2 * Math.PI;
         const distance = radius * (0.5 + Math.random() * 0.4);
         bins.push({
-            id: `BIN-${101 + i}`,
+            id: `BIN-${center.lat.toFixed(2).slice(-2)}-${101 + i}`,
             type: 'bin',
             position: {
                 lat: center.lat + (distance * Math.cos(angle)) / 111.32,
@@ -104,18 +105,34 @@ const generateBins = (center: google.maps.LatLngLiteral, radius: number, count: 
 
 export const mockMapData = {
     predictions: predictions,
-    collectionRoute: [
-      { lat: 13.0385, lng: 80.1650 },
-      { lat: 13.0380, lng: 80.1750 },
-      { lat: 13.0320, lng: 80.1780 },
-      { lat: 13.0280, lng: 80.1760 },
-      { lat: 13.0290, lng: 80.1690 },
-      { lat: 13.0350, lng: 80.1660 },
-      { lat: 13.0385, lng: 80.1650 },
-    ],
-    historicalData: Array.from({ length: 7 }, (_, i) => ({
-      day: `Day ${i + 1}`,
-      hotspots: generateRandomPoints(ramapuramCenter, 0.01, 50 + Math.random() * 50),
-      bins: generateBins(ramapuramCenter, 0.008, 8).map(bin => ({...bin, fillLevel: Math.max(10, bin.fillLevel - (7-i)*10) }))
-    }))
+    "Ramapuram": {
+        collectionRoute: [
+          { lat: 13.0385, lng: 80.1650 },
+          { lat: 13.0380, lng: 80.1750 },
+          { lat: 13.0320, lng: 80.1780 },
+          { lat: 13.0280, lng: 80.1760 },
+          { lat: 13.0290, lng: 80.1690 },
+          { lat: 13.0350, lng: 80.1660 },
+          { lat: 13.0385, lng: 80.1650 },
+        ],
+        historicalData: Array.from({ length: 7 }, (_, i) => ({
+          day: `Day ${i + 1}`,
+          hotspots: generateRandomPoints(ramapuramCenter, 0.01, 50 + Math.random() * 50),
+          bins: generateBins(ramapuramCenter, 0.008, 8).map(bin => ({...bin, fillLevel: Math.max(10, bin.fillLevel - (7-i)*10) }))
+        }))
+    },
+    "T. Nagar": {
+        collectionRoute: [
+            { lat: 13.042, lng: 80.235 },
+            { lat: 13.045, lng: 80.239 },
+            { lat: 13.038, lng: 80.242 },
+            { lat: 13.036, lng: 80.236 },
+            { lat: 13.042, lng: 80.235 },
+        ],
+        historicalData: Array.from({ length: 7 }, (_, i) => ({
+          day: `Day ${i + 1}`,
+          hotspots: generateRandomPoints(tNagarCenter, 0.008, 70 + Math.random() * 60),
+          bins: generateBins(tNagarCenter, 0.006, 10).map(bin => ({...bin, fillLevel: Math.max(15, bin.fillLevel - (7-i)*12) }))
+        }))
+    }
 };
