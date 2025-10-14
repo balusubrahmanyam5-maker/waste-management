@@ -12,14 +12,13 @@ import {
   useMapsLibrary
 } from '@vis.gl/react-google-maps';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { AlertCircle, MapPin, Trash2, Route, Wind, Clock, User, Pin as PinIcon, Bot } from 'lucide-react';
+import { AlertCircle, MapPin, Trash2, Bot } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { mockMapData } from '@/lib/data';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 
@@ -200,10 +199,10 @@ export function MapComponent() {
   })), [currentDayData]);
 
   const getBinColor = (status: string, fillLevel: number) => {
-    if (status === 'Needs Maintenance') return 'bg-red-500';
-    if (fillLevel > 85) return 'bg-orange-500';
-    if (status === 'Collection Soon') return 'bg-yellow-500';
-    return 'bg-green-500';
+    if (status === 'Needs Maintenance') return '#dc2626'; // red-600
+    if (fillLevel > 85) return '#f97316'; // orange-500
+    if (status === 'Collection Soon') return '#f59e0b'; // amber-500
+    return '#22c55e'; // green-500
   }
 
   return (
@@ -289,7 +288,7 @@ export function MapComponent() {
                  </AlertDescription>
                </Alert>
              ) : (
-               <div className="h-[80vh] w-full rounded-lg border">
+               <div className="h-[70vh] w-full rounded-lg border">
                  <APIProvider apiKey={apiKey} libraries={['visualization']}>
                    <Map
                      center={mapCenter}
@@ -307,7 +306,7 @@ export function MapComponent() {
                     {currentDayData.bins.map(bin => (
                          <AdvancedMarker key={bin.id} position={bin.position}>
                            <div className="relative group">
-                              <Trash2 className="w-6 h-6 text-white p-1 rounded-full shadow-md" style={{ backgroundColor: getBinColor(bin.status, bin.fillLevel).replace('bg-', '').replace('-500', '') }} />
+                              <Trash2 className="w-6 h-6 text-white p-1 rounded-full shadow-md" style={{ backgroundColor: getBinColor(bin.status, bin.fillLevel) }} />
                               <div className="absolute bottom-full mb-2 w-48 bg-background p-2 rounded-md shadow-lg text-xs hidden group-hover:block">
                                   <p className="font-bold">{bin.id}</p>
                                   <p>Fill Level: <Badge variant="secondary">{bin.fillLevel}%</Badge></p>
