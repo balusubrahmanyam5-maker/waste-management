@@ -39,6 +39,15 @@ const geoData = {
         ]},
         { name: 'Coimbatore', cities: [
             { name: 'Coimbatore', areas: ['Gandhipuram', 'RS Puram'] }
+        ]},
+        { name: 'Madurai', cities: [
+            { name: 'Madurai', areas: ['Anna Nagar', 'Simmakkal'] }
+        ]},
+        { name: 'Tiruchirappalli', cities: [
+            { name: 'Tiruchirappalli', areas: ['Srirangam', 'Cantonment'] }
+        ]},
+        { name: 'Salem', cities: [
+            { name: 'Salem', areas: ['Hasthampatti', 'Shevapet'] }
         ]}
     ]},
     { name: 'Andhra Pradesh', districts: [
