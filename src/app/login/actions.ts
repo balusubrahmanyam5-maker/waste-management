@@ -29,7 +29,7 @@ export async function handleLogin(credentials: z.infer<typeof loginSchema>): Pro
     return { success: true, role: 'citizen', redirectPath: '/citizen/dashboard' };
   }
   
-  if (email.includes('@ecowise.com')) {
+  if (email.toLowerCase() !== 'admin@ecowise.com' && email.includes('@ecowise.com')) {
      return { success: true, role: 'citizen', redirectPath: '/citizen/dashboard' };
   }
 
