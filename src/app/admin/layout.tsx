@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     },
     {
       href: '/admin/analytics',
-      label: 'Analytics',
+      label: 'AI-Powered Waste Analytics',
       icon: <BarChart className="h-4 w-4" />,
       active: pathname === '/admin/analytics',
     },
