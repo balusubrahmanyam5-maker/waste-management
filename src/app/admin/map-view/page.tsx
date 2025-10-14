@@ -35,7 +35,7 @@ const geoData = {
     ]},
     { name: 'Tamil Nadu', districts: [
         { name: 'Chennai', cities: [
-            { name: 'Chennai', areas: ['T. Nagar', 'Adyar', 'Velachery'] }
+            { name: 'Chennai', areas: ['T. Nagar', 'Adyar', 'Velachery', 'Ramapuram'] }
         ]},
         { name: 'Coimbatore', cities: [
             { name: 'Coimbatore', areas: ['Gandhipuram', 'RS Puram'] }
