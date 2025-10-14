@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A clean city park with recycling bins",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "city park"
+    },
+    {
+      "id": "login-bg",
+      "description": "Abstract green and white background texture",
+      "imageUrl": "https://picsum.photos/seed/loginbg/1920/1080",
+      "imageHint": "green abstract"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Profile picture of a user",
+      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Profile picture of another user",
+      "imageUrl": "https://picsum.photos/seed/avatar2/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "waste-report-1",
+      "description": "A pile of plastic bottles for recycling",
+      "imageUrl": "https://picsum.photos/seed/waste1/400/300",
+      "imageHint": "plastic bottles"
+    },
+    {
+      "id": "waste-report-2",
+      "description": "A compost bin with biodegradable waste",
+      "imageUrl": "https://picsum.photos/seed/waste2/400/300",
+      "imageHint": "compost bin"
+    },
+    {
+      "id": "waste-report-3",
+      "description": "Old batteries, which are hazardous waste",
+      "imageUrl": "https://picsum.photos/seed/waste3/400/300",
+      "imageHint": "used batteries"
+    }
+  ]
 }

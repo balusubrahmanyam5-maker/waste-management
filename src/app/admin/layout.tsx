@@ -1,0 +1,38 @@
+
+'use client'
+
+import React from 'react';
+import { usePathname } from 'next/navigation';
+import { DashboardShell } from '@/components/dashboard-shell';
+import { BarChart, LayoutDashboard, Trash2 } from 'lucide-react';
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  const navItems = [
+    {
+      href: '/admin/dashboard',
+      label: 'Dashboard',
+      icon: <LayoutDashboard className="h-4 w-4" />,
+      active: pathname === '/admin/dashboard',
+    },
+    {
+      href: '/admin/waste-management',
+      label: 'Waste Management',
+      icon: <Trash2 className="h-4 w-4" />,
+      active: pathname === '/admin/waste-management',
+    },
+    {
+      href: '/admin/analytics',
+      label: 'Analytics',
+      icon: <BarChart className="h-4 w-4" />,
+      active: pathname === '/admin/analytics',
+    },
+  ];
+
+  return (
+    <DashboardShell navItems={navItems} userName="Admin User" userRole="Administrator">
+      {children}
+    </DashboardShell>
+  );
+}
