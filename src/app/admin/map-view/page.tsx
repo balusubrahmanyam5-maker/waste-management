@@ -124,13 +124,19 @@ export default function MapViewPage() {
     setSelectedArea(areaName);
      if (areaCoords[areaName]) {
       setMapCenter(areaCoords[areaName]);
-      setZoom(16);
+      setZoom(14); // Slightly more zoomed in for a specific area
     }
     setMapVisible(false);
   };
   
   const handleShowMap = () => {
-    setMapVisible(true);
+    if (selectedArea) {
+        if (areaCoords[selectedArea]) {
+            setMapCenter(areaCoords[selectedArea]);
+            setZoom(16);
+        }
+        setMapVisible(true);
+    }
   };
 
   return (
@@ -215,7 +221,7 @@ export default function MapViewPage() {
                    <Map
                      center={mapCenter}
                      zoom={zoom}
-                     mapId="ecowise_map"
+                     mapId="ecowise_map_live"
                    >
                      <Marker position={mapCenter} />
                    </Map>
