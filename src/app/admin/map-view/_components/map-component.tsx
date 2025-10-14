@@ -2,7 +2,6 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import useStateWithCallback from 'use-state-with-callback';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   APIProvider,
@@ -131,7 +130,7 @@ export function MapComponent() {
   const [zoom, setZoom] = useState(5);
   const [dayIndex, setDayIndex] = useState(0);
 
-  const [userReports, setUserReports] = useStateWithCallback<google.maps.LatLngLiteral[]>([]);
+  const [userReports, setUserReports] = useState<google.maps.LatLngLiteral[]>([]);
   const [activeReport, setActiveReport] = useState<google.maps.LatLngLiteral | null>(null);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
@@ -157,6 +156,13 @@ export function MapComponent() {
       setAreas([]);
     }
   }, [selectedDistrict, selectedState]);
+  
+  useEffect(() => {
+      if (userReports.length > 0) {
+          const latestReport = userReports[userReports.length - 1];
+          setActiveReport(latestReport);
+      }
+  }, [userReports]);
 
   const handleShowMap = useCallback(() => {
     if (selectedState && selectedDistrict && selectedArea) {
@@ -179,9 +185,7 @@ export function MapComponent() {
   const handleMapClick = (e: google.maps.MapMouseEvent) => {
     if (!e.latLng) return;
     const newReportLocation = { lat: e.latLng.lat(), lng: e.latLng.lng() };
-    setUserReports(prev => [...prev, newReportLocation], () => {
-        setActiveReport(newReportLocation);
-    });
+    setUserReports(prev => [...prev, newReportLocation]);
   }
 
   const submitReport = () => {
