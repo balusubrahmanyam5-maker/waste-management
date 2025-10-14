@@ -1,210 +1,150 @@
 
 'use client';
 
-import { useState } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import useStateWithCallback from 'use-state-with-callback';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
-import { AlertCircle, MapPin } from 'lucide-react';
-import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
+import { AlertCircle, MapPin, Trash2, Route, Wind, Clock, User, Pin, Bot } from 'lucide-react';
+import { APIProvider, Map, AdvancedMarker, Pin as MapPinComponent, InfoWindow, Polyline, HeatmapLayer } from '@vis.gl/react-google-maps';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Slider } from '@/components/ui/slider';
+import { Badge } from '@/components/ui/badge';
+import { mockMapData } from '@/lib/data';
 
 const geoData = {
   states: [
-    { name: 'Maharashtra', districts: [
-      { name: 'Mumbai', cities: [
-        { name: 'Mumbai', areas: ['South Mumbai', 'Western Suburbs', 'Central Suburbs'], coords: { lat: 19.0760, lng: 72.8777 } }
-      ]},
-      { name: 'Pune', cities: [
-        { name: 'Pune', areas: ['Koregaon Park', 'Hinjewadi', 'Kothrud'], coords: { lat: 18.5204, lng: 73.8567 } }
-      ]}
-    ]},
-    { name: 'Karnataka', districts: [
-      { name: 'Bengaluru Urban', cities: [
-        { name: 'Bengaluru', areas: ['Koramangala', 'Indiranagar', 'Whitefield'], coords: { lat: 12.9716, lng: 77.5946 } }
-      ]},
-      { name: 'Mysuru', cities: [
-        { name: 'Mysuru', areas: ['Yadavagiri', 'VV Mohalla'], coords: { lat: 12.2958, lng: 76.6394 } }
-      ]}
-    ]},
-    { name: 'Delhi', districts: [
-      { name: 'New Delhi', cities: [
-        { name: 'New Delhi', areas: ['Connaught Place', 'Lutyens\' Delhi'], coords: { lat: 28.6139, lng: 77.2090 } }
-      ]},
-      { name: 'South Delhi', cities: [
-        { name: 'New Delhi', areas: ['Hauz Khas', 'Saket'], coords: { lat: 28.6139, lng: 77.2090 } }
-      ]}
-    ]},
     { name: 'Tamil Nadu', districts: [
         { name: 'Chennai', cities: [
             { name: 'Chennai', areas: ['T. Nagar', 'Adyar', 'Velachery', 'Ramapuram'], coords: { lat: 13.0827, lng: 80.2707 } }
         ]},
-        { name: 'Coimbatore', cities: [
-            { name: 'Coimbatore', areas: ['Gandhipuram', 'RS Puram'], coords: { lat: 11.0168, lng: 76.9558 } }
-        ]},
-        { name: 'Madurai', cities: [
-            { name: 'Madurai', areas: ['Anna Nagar', 'Simmakkal'], coords: { lat: 9.9252, lng: 78.1198 } }
-        ]},
-        { name: 'Tiruchirappalli', cities: [
-            { name: 'Tiruchirappalli', areas: ['Srirangam', 'Cantonment'], coords: { lat: 10.7905, lng: 78.7047 } }
-        ]},
-        { name: 'Salem', cities: [
-            { name: 'Salem', areas: ['Hasthampatti', 'Shevapet'], coords: { lat: 11.6643, lng: 78.1460 } }
-        ]}
-    ]},
-    { name: 'Andhra Pradesh', districts: [
-        { name: 'Visakhapatnam', cities: [
-            { name: 'Visakhapatnam', areas: ['Gajuwaka', 'MVP Colony', 'Seethammadhara'], coords: { lat: 17.6868, lng: 83.2185 } }
-        ]},
-        { name: 'Krishna', cities: [
-            { name: 'Vijayawada', areas: ['Bhavanipuram', 'Gollapudi', 'Gunadala'], coords: { lat: 16.5062, lng: 80.6480 } }
-        ]}
     ]},
   ]
 };
 
 const areaCoords: { [key: string]: { lat: number; lng: number } } = {
     'Ramapuram': { lat: 13.0335, lng: 80.1730 },
-    // Add other specific area coordinates here
+};
+
+type MarkerData = {
+  id: string;
+  position: google.maps.LatLngLiteral;
+  type: 'bin' | 'report' | 'prediction';
+  status?: string;
+  fillLevel?: number;
+  lastCollection?: string;
 };
 
 export default function MapViewPage() {
-  const [selectedState, setSelectedState] = useState<string | null>(null);
-  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
-  const [selectedCity, setSelectedCity] = useState<string | null>(null);
-  const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  const [selectedState, setSelectedState] = useState<string | null>('Tamil Nadu');
+  const [selectedDistrict, setSelectedDistrict] = useState<string | null>('Chennai');
+  const [selectedCity, setSelectedCity] = useState<string | null>('Chennai');
+  const [selectedArea, setSelectedArea] = useState<string | null>('Ramapuram');
   
-  const [districts, setDistricts] = useState<{name: string}[]>([]);
-  const [cities, setCities] = useState<{name: string, areas: string[]}[]>([]);
-  const [areas, setAreas] = useState<string[]>([]);
+  const [districts, setDistricts] = useState<{name: string}[]>(geoData.states[0].districts);
+  const [cities, setCities] = useState<{name: string, areas: string[]}[]>(geoData.states[0].districts[0].cities);
+  const [areas, setAreas] = useState<string[]>(geoData.states[0].districts[0].cities[0].areas);
+  
   const [mapVisible, setMapVisible] = useState(false);
   const [mapCenter, setMapCenter] = useState({ lat: 20.5937, lng: 78.9629 });
   const [zoom, setZoom] = useState(5);
+  const [timeSliderValue, setTimeSliderValue] = useState([7]);
+
+  const [activeMarker, setActiveMarker] = useState<MarkerData | null>(null);
+  const [userReports, setUserReports] = useStateWithCallback<MarkerData[]>([]);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
-  const handleStateChange = (stateName: string) => {
-    const state = geoData.states.find(s => s.name === stateName);
-    setSelectedState(stateName);
-    setSelectedDistrict(null);
-    setSelectedCity(null);
-    setSelectedArea(null);
-    setDistricts(state?.districts || []);
-    setCities([]);
-    setAreas([]);
-    setMapVisible(false);
-  };
-  
-  const handleDistrictChange = (districtName: string) => {
-    const state = geoData.states.find(s => s.name === selectedState);
-    const district = state?.districts.find(d => d.name === districtName);
-    setSelectedDistrict(districtName);
-    setSelectedCity(null);
-    setSelectedArea(null);
-    setCities(district?.cities || []);
-    setAreas([]);
-    setMapVisible(false);
-  };
-  
-  const handleCityChange = (cityName: string) => {
-    const state = geoData.states.find(s => s.name === selectedState);
-    const district = state?.districts.find(d => d.name === selectedDistrict);
-    const city = district?.cities.find(c => c.name === cityName);
-    setSelectedCity(cityName);
-    setSelectedArea(null);
-    setAreas(city?.areas || []);
-    if (city?.coords) {
-        setMapCenter(city.coords);
-        setZoom(12);
+  const handleShowMap = useCallback(() => {
+    if (selectedArea && areaCoords[selectedArea]) {
+      setMapCenter(areaCoords[selectedArea]);
+      setZoom(15);
+      setMapVisible(true);
     }
-    setMapVisible(false);
+  }, [selectedArea]);
+
+  useEffect(() => {
+    // Automatically show map when the component loads with default selection
+    handleShowMap();
+  }, [handleShowMap]);
+
+  const handleMapClick = (event: google.maps.MapMouseEvent) => {
+    if (!event.latLng) return;
+    const newReport: MarkerData = {
+        id: `report-${Date.now()}`,
+        position: event.latLng.toJSON(),
+        type: 'report',
+        status: 'Overflowing Bin',
+    };
+    setUserReports(prevReports => [...prevReports, newReport], () => {
+        setActiveMarker(newReport);
+    });
   };
 
-  const handleAreaChange = (areaName: string) => {
-    setSelectedArea(areaName);
-     if (areaCoords[areaName]) {
-      setMapCenter(areaCoords[areaName]);
-      setZoom(14); // Slightly more zoomed in for a specific area
-    }
-    setMapVisible(false);
-  };
-  
-  const handleShowMap = () => {
-    if (selectedArea) {
-        if (areaCoords[selectedArea]) {
-            setMapCenter(areaCoords[selectedArea]);
-            setZoom(16);
-        }
-        setMapVisible(true);
-    }
-  };
+  const dayData = useMemo(() => {
+    const dayIndex = timeSliderValue[0] - 1;
+    return mockMapData.historicalData[dayIndex];
+  }, [timeSliderValue]);
+
+  const heatmapData = useMemo(() => {
+    return dayData.hotspots.map(p => ({
+        lat: p.lat,
+        lng: p.lng,
+        weight: p.weight,
+    }));
+  }, [dayData]);
+
+
+  const truckPosition = useMemo(() => {
+      // Simulate truck moving along the route based on time
+      const route = mockMapData.collectionRoute;
+      const progress = (Date.now() % 60000) / 60000; // Full cycle every 60 seconds
+      const pointIndex = Math.floor(progress * (route.length - 1));
+      
+      const start = route[pointIndex];
+      const end = route[pointIndex + 1] || route[pointIndex];
+      const interp = (progress - (pointIndex / (route.length -1))) * (route.length - 1);
+
+      return {
+          lat: start.lat + (end.lat - start.lat) * interp,
+          lng: start.lng + (end.lng - start.lng) * interp,
+      };
+  }, [timeSliderValue, typeof window !== 'undefined' ? Date.now() : 0]);
+
+
+  // Effect to update truck position every 2 seconds
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setTick(t => t + 1), 2000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold font-headline">Geographic Waste Analysis</h1>
+      <h1 className="text-3xl font-bold font-headline">Live Waste Management Map</h1>
       
       <Card>
         <CardHeader>
-          <CardTitle>Location Selector</CardTitle>
-          <CardDescription>Select a location to view waste data on the map.</CardDescription>
+            <CardTitle>Ramapuram Area Analysis</CardTitle>
+            <CardDescription>Live data visualization for waste collection in the Ramapuram area. Click on the map to report an issue.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Select onValueChange={handleStateChange}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select State" />
-              </SelectTrigger>
-              <SelectContent>
-                {geoData.states.map(state => (
-                  <SelectItem key={state.name} value={state.name}>{state.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select onValueChange={handleDistrictChange} disabled={!selectedState}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select District" />
-              </SelectTrigger>
-              <SelectContent>
-                 {districts.map(district => (
-                  <SelectItem key={district.name} value={district.name}>{district.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select onValueChange={handleCityChange} disabled={!selectedDistrict}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select City" />
-              </SelectTrigger>
-              <SelectContent>
-                {cities.map(city => (
-                  <SelectItem key={city.name} value={city.name}>{city.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select onValueChange={handleAreaChange} disabled={!selectedCity}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select Area" />
-              </SelectTrigger>
-              <SelectContent>
-                {areas.map(area => (
-                  <SelectItem key={area} value={area}>{area}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <Button onClick={handleShowMap} disabled={!selectedArea}>
-            <MapPin className="mr-2 h-4 w-4" /> Show Map
-          </Button>
-        </CardContent>
       </Card>
       
-      {mapVisible && selectedArea && (
+      {mapVisible && selectedArea ? (
          <Card>
            <CardHeader>
-             <CardTitle>Map for {selectedArea}</CardTitle>
-             <CardDescription>Waste hotspot visualization for the selected area.</CardDescription>
+            <div className="flex justify-between items-start">
+                <div>
+                    <CardTitle>Map for {selectedArea}</CardTitle>
+                    <CardDescription>Live hotspots, bin status, and collection routes.</CardDescription>
+                </div>
+                <div className="flex gap-2">
+                    <Badge variant="secondary"><div className="h-2 w-2 rounded-full bg-green-500 mr-2"></div>Bin</Badge>
+                    <Badge variant="secondary"><div className="h-2 w-2 rounded-full bg-blue-500 mr-2"></div>Prediction</Badge>
+                    <Badge variant="destructive"><div className="h-2 w-2 rounded-full bg-yellow-500 mr-2"></div>User Report</Badge>
+                </div>
+            </div>
            </CardHeader>
            <CardContent>
              {!apiKey ? (
@@ -216,19 +156,113 @@ export default function MapViewPage() {
                  </AlertDescription>
                </Alert>
              ) : (
-               <div className="h-[500px] w-full rounded-lg border">
+               <div className="h-[600px] w-full rounded-lg border">
                  <APIProvider apiKey={apiKey}>
                    <Map
                      center={mapCenter}
                      zoom={zoom}
-                     mapId="ecowise_map_live"
+                     mapId="ecowise_live_map"
+                     onClick={handleMapClick}
+                     gestureHandling={'greedy'}
+                     disableDefaultUI={true}
                    >
-                     <Marker position={mapCenter} />
+                    {/* Heatmap Layer */}
+                    <HeatmapLayer data={heatmapData} />
+
+                    {/* Collection Route */}
+                    <Polyline path={mockMapData.collectionRoute} strokeColor="#E65100" strokeOpacity={0.8} strokeWeight={4} icons={[{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 1, scale: 3 }, offset: '0', repeat: '20px' }]} />
+                    
+                    {/* Truck Marker */}
+                    <AdvancedMarker position={truckPosition} title="Collection Vehicle">
+                        <div className="p-2 bg-background rounded-full shadow-lg">
+                           <Route className="h-5 w-5 text-primary" />
+                        </div>
+                    </AdvancedMarker>
+
+                    {/* Bin Markers */}
+                    {dayData.bins.map((bin) => (
+                        <AdvancedMarker key={bin.id} position={bin.position} onClick={() => setActiveMarker(bin)}>
+                            <MapPinComponent
+                                background={'hsl(var(--primary))'}
+                                borderColor={'hsl(var(--primary))'}
+                                glyphColor={'hsl(var(--primary-foreground))'}
+                            />
+                        </AdvancedMarker>
+                    ))}
+                    
+                    {/* AI Prediction Markers */}
+                     {mockMapData.predictions.map((marker) => (
+                        <AdvancedMarker key={marker.id} position={marker.position} onClick={() => setActiveMarker(marker)}>
+                             <div className="p-2 bg-blue-500 rounded-full shadow-lg">
+                                <Bot className="h-5 w-5 text-white" />
+                            </div>
+                        </AdvancedMarker>
+                    ))}
+
+                    {/* User Reported Markers */}
+                     {userReports.map((report) => (
+                        <AdvancedMarker key={report.id} position={report.position} onClick={() => setActiveMarker(report)}>
+                             <div className="p-2 bg-yellow-500 rounded-full shadow-lg">
+                                <Pin className="h-5 w-5 text-white" />
+                            </div>
+                        </AdvancedMarker>
+                    ))}
+
+                    {/* InfoWindow for active marker */}
+                    {activeMarker && (
+                         <InfoWindow
+                            position={activeMarker.position}
+                            onCloseClick={() => setActiveMarker(null)}
+                            minWidth={200}
+                        >
+                            <div className="p-2 space-y-2 text-sm">
+                                <h4 className="font-bold">{activeMarker.id}</h4>
+                                {activeMarker.type === 'bin' && (
+                                    <>
+                                        <p><Trash2 className="inline-block mr-2 h-4 w-4" /><strong>Status:</strong> {activeMarker.status}</p>
+                                        <p><Wind className="inline-block mr-2 h-4 w-4" /><strong>Fill Level:</strong> {activeMarker.fillLevel}%</p>
+                                        <p><Clock className="inline-block mr-2 h-4 w-4" /><strong>Last Collection:</strong> {activeMarker.lastCollection}</p>
+                                    </>
+                                )}
+                                {activeMarker.type === 'report' && (
+                                     <p><User className="inline-block mr-2 h-4 w-4" /><strong>Issue:</strong> {activeMarker.status}</p>
+                                )}
+                                 {activeMarker.type === 'prediction' && (
+                                     <p><Bot className="inline-block mr-2 h-4 w-4" /><strong>AI Alert:</strong> {activeMarker.status}</p>
+                                )}
+                            </div>
+                        </InfoWindow>
+                    )}
                    </Map>
                  </APIProvider>
                </div>
              )}
            </CardContent>
+           <CardContent className="pt-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Historical Time-lapse</label>
+                <div className='flex items-center gap-4'>
+                    <span className='text-xs text-muted-foreground'>7 Days Ago</span>
+                    <Slider
+                        defaultValue={timeSliderValue}
+                        onValueChange={setTimeSliderValue}
+                        max={7}
+                        min={1}
+                        step={1}
+                    />
+                    <span className='text-xs text-muted-foreground'>Today</span>
+                </div>
+              </div>
+           </CardContent>
+         </Card>
+      ) : (
+         <Card>
+            <CardContent className="p-6">
+                 <div className="flex flex-col items-center justify-center h-96 gap-4">
+                    <MapPin className="w-16 h-16 text-muted-foreground" />
+                    <p className="text-muted-foreground">Select criteria and click "Show Map" to view data.</p>
+                </div>
+            </CardContent>
          </Card>
       )}
     </div>

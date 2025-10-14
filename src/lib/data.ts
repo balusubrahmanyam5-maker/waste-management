@@ -45,3 +45,62 @@ export const mockWorkerPerformance = [
     { name: 'Emily R.', tasks: 28 },
     { name: 'Chris G.', tasks: 22 },
 ];
+
+// Mock data for the advanced map
+const ramapuramCenter = { lat: 13.0335, lng: 80.1730 };
+
+const generateRandomPoints = (center: google.maps.LatLngLiteral, radius: number, count: number) => {
+    const points = [];
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * radius;
+        points.push({
+            lat: center.lat + (distance * Math.cos(angle)) / 111.32,
+            lng: center.lng + (distance * Math.sin(angle)) / (111.32 * Math.cos(center.lat * Math.PI / 180)),
+            weight: Math.random() * 5 + 1
+        });
+    }
+    return points;
+}
+
+const generateBins = (center: google.maps.LatLngLiteral, radius: number, count: number) => {
+    const bins = [];
+    const statuses = ['OK', 'OK', 'OK', 'Needs Maintenance', 'Collection Soon'];
+    for (let i = 0; i < count; i++) {
+        const angle = (i / count) * 2 * Math.PI;
+        const distance = radius * (0.5 + Math.random() * 0.4);
+        bins.push({
+            id: `BIN-${101 + i}`,
+            type: 'bin',
+            position: {
+                lat: center.lat + (distance * Math.cos(angle)) / 111.32,
+                lng: center.lng + (distance * Math.sin(angle)) / (111.32 * Math.cos(center.lat * Math.PI / 180))
+            },
+            status: statuses[Math.floor(Math.random() * statuses.length)],
+            fillLevel: Math.floor(Math.random() * 90) + 10,
+            lastCollection: `${Math.floor(Math.random() * 24)}h ago`
+        });
+    }
+    return bins;
+}
+
+export const mockMapData = {
+    predictions: [
+        { id: 'PRED-01', type: 'prediction', position: { lat: ramapuramCenter.lat + 0.005, lng: ramapuramCenter.lng + 0.005 }, status: 'High recyclable buildup expected in 24h.' },
+        { id: 'PRED-02', type: 'prediction', position: { lat: ramapuramCenter.lat - 0.003, lng: ramapuramCenter.lng - 0.004 }, status: 'Potential hazardous waste accumulation.' },
+    ],
+    collectionRoute: [
+      { lat: 13.0385, lng: 80.1650 },
+      { lat: 13.0380, lng: 80.1750 },
+      { lat: 13.0320, lng: 80.1780 },
+      { lat: 13.0280, lng: 80.1760 },
+      { lat: 13.0290, lng: 80.1690 },
+      { lat: 13.0350, lng: 80.1660 },
+      { lat: 13.0385, lng: 80.1650 },
+    ],
+    historicalData: Array.from({ length: 7 }, (_, i) => ({
+      day: `Day ${i + 1}`,
+      hotspots: generateRandomPoints(ramapuramCenter, 0.01, 50 + Math.random() * 50),
+      bins: generateBins(ramapuramCenter, 0.008, 8).map(bin => ({...bin, fillLevel: Math.max(10, bin.fillLevel - (7-i)*10) }))
+    }))
+};
