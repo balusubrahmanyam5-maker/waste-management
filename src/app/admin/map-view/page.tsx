@@ -40,6 +40,14 @@ const geoData = {
         { name: 'Coimbatore', cities: [
             { name: 'Coimbatore', areas: ['Gandhipuram', 'RS Puram'] }
         ]}
+    ]},
+    { name: 'Andhra Pradesh', districts: [
+        { name: 'Visakhapatnam', cities: [
+            { name: 'Visakhapatnam', areas: ['Gajuwaka', 'MVP Colony', 'Seethammadhara'] }
+        ]},
+        { name: 'Krishna', cities: [
+            { name: 'Vijayawada', areas: ['Bhavanipuram', 'Gollapudi', 'Gunadala'] }
+        ]}
     ]}
   ]
 };
