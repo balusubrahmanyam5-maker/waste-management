@@ -72,9 +72,9 @@ export default function AnalyticsPage() {
       
       <Card>
           <CardHeader>
-            <CardTitle>Predictive Waste Analysis</CardTitle>
+            <CardTitle>Predictive Analytics & Trend Forecasting</CardTitle>
             <CardDescription>
-              Use machine learning to predict waste types and volumes in specific areas, helping prioritize collection.
+              Use machine learning to forecast waste generation trends based on historical and real-time data, helping municipalities plan efficient routes and anticipate high-demand areas.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -83,7 +83,7 @@ export default function AnalyticsPage() {
                 <label htmlFor="location-select" className="text-sm font-medium">Location</label>
                 <Select onValueChange={setSelectedLocation} value={selectedLocation || ''}>
                   <SelectTrigger id="location-select">
-                    <SelectValue placeholder="Select an Area" />
+                    <SelectValue placeholder="Select an Area to Forecast" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Area_12">Area_12 (Industrial)</SelectItem>
@@ -94,14 +94,14 @@ export default function AnalyticsPage() {
               </div>
               <Button onClick={handlePrediction} disabled={isPending || !selectedLocation}>
                 {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
-                Analyze & Predict
+                Forecast Trends
               </Button>
             </div>
 
             {isPending && (
               <Alert>
                 <Bot className="h-4 w-4" />
-                <AlertTitle>AI is analyzing...</AlertTitle>
+                <AlertTitle>AI is forecasting...</AlertTitle>
                 <AlertDescription>Please wait while we generate waste predictions for {selectedLocation}.</AlertDescription>
               </Alert>
             )}
@@ -109,7 +109,7 @@ export default function AnalyticsPage() {
             {predictionError && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Prediction Failed</AlertTitle>
+                <AlertTitle>Forecast Failed</AlertTitle>
                 <AlertDescription>{predictionError}</AlertDescription>
               </Alert>
             )}
@@ -117,18 +117,18 @@ export default function AnalyticsPage() {
             {prediction && (
               <Alert variant="default" className="bg-green-50 border-green-200 dark:bg-green-950 dark:border-green-800">
                 <CheckCircle className="h-4 w-4 text-green-600" />
-                <AlertTitle className="text-green-800 dark:text-green-300">AI Prediction Complete for {selectedLocation}</AlertTitle>
+                <AlertTitle className="text-green-800 dark:text-green-300">AI Forecast for {selectedLocation}</AlertTitle>
                 <AlertDescription className="mt-2 space-y-2 text-green-700 dark:text-green-400">
                   <div className="flex items-center">
-                    <strong>Predicted Waste Type:</strong>
+                    <strong>Predicted Dominant Waste Type:</strong>
                     <Badge className="ml-2 capitalize" variant={prediction.wasteType === 'hazardous' ? 'destructive' : 'secondary'}>{prediction.wasteType}</Badge>
                   </div>
                    <div className="flex items-center">
-                    <strong>Predicted Volume:</strong>
+                    <strong>Predicted Next-Day Volume:</strong>
                     <Badge className="ml-2" variant="outline">{prediction.predictedWasteKg} kg</Badge>
                   </div>
                   <div className="flex items-center">
-                    <strong>Collection Priority:</strong>
+                    <strong>Recommended Collection Priority:</strong>
                      <Badge className="ml-2 capitalize" variant={prediction.priority === 'high' ? 'destructive' : prediction.priority === 'medium' ? 'default' : 'secondary'}>{prediction.priority}</Badge>
                   </div>
                 </AlertDescription>
@@ -141,12 +141,12 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Monthly Waste Trends</CardTitle>
-            <CardDescription>Comparison of waste types collected over the past month.</CardDescription>
+            <CardDescription>Comparison of waste types collected over the past month, with a forecast for the upcoming week.</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfigWeekly} className="h-96 w-full">
-              <LineChart data={[...mockWeeklyData, ...mockWeeklyData.map(d => ({...d, day: `W2 ${d.day}`})), ...mockWeeklyData.map(d => ({...d, day: `W3 ${d.day}`}))]} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} interval={2} />
+              <LineChart data={[...mockWeeklyData, ...mockWeeklyData.map(d => ({...d, day: `W2 ${d.day}`})), ...mockWeeklyData.map(d => ({...d, day: `W3 ${d.day}`})), ...mockWeeklyData.map(d => ({...d, day: `W4 ${d.day}`}))]} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} interval={3} />
                 <YAxis label={{ value: 'Waste (kg)', angle: -90, position: 'insideLeft' }} tickLine={false} axisLine={false} tickMargin={8} />
                  <ChartTooltip
                   cursor={false}
@@ -212,3 +212,5 @@ export default function AnalyticsPage() {
     </div>
   );
 }
+
+    
