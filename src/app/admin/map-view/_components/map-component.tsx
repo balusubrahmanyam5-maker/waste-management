@@ -131,7 +131,7 @@ export function MapComponent() {
                </Alert>
              ) : (
                <div className="h-[600px] w-full rounded-lg border">
-                 <APIProvider apiKey={apiKey}>
+                 <APIProvider apiKey={apiKey} libraries={['visualization']}>
                    <Map
                      center={mapCenter}
                      zoom={zoom}
