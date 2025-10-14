@@ -215,7 +215,7 @@ export default function MapViewPage() {
                    <Map
                      center={mapCenter}
                      zoom={zoom}
-                     mapId="ecowise-map-1"
+                     mapId="ecowise_map"
                    >
                      <Marker position={mapCenter} />
                    </Map>
