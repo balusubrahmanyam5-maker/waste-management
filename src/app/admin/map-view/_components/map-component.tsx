@@ -2,7 +2,6 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import useStateWithCallback from 'use-state-with-callback';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import { AlertCircle, MapPin, Trash2, Route, Wind, Clock, User, Pin, Bot } from 'lucide-react';
@@ -37,7 +36,7 @@ export function MapComponent() {
   const [timeSliderValue, setTimeSliderValue] = useState([7]);
 
   const [activeMarker, setActiveMarker] = useState<MarkerData | null>(null);
-  const [userReports, setUserReports] = useStateWithCallback<MarkerData[]>([]);
+  const [userReports, setUserReports] = useState<MarkerData[]>([]);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -62,9 +61,9 @@ export function MapComponent() {
         type: 'report',
         status: 'Overflowing Bin',
     };
-    setUserReports(prevReports => [...prevReports, newReport], () => {
-        setActiveMarker(newReport);
-    });
+    const newReports = [...userReports, newReport];
+    setUserReports(newReports);
+    setActiveMarker(newReport);
   };
 
   const dayData = useMemo(() => {
@@ -89,13 +88,13 @@ export function MapComponent() {
       
       const start = route[pointIndex];
       const end = route[pointIndex + 1] || route[pointIndex];
-      const interp = (progress - (pointIndex / (route.length -1))) * (route.length - 1);
+      const interp = (progress - (pointIndex / (route.length - 1))) * (route.length - 1);
 
       return {
           lat: start.lat + (end.lat - start.lat) * interp,
           lng: start.lng + (end.lng - start.lng) * interp,
       };
-  }, [timeSliderValue, typeof window !== 'undefined' ? Date.now() : 0]);
+  }, [typeof window !== 'undefined' ? Date.now() : 0]);
 
 
   // Effect to update truck position every 2 seconds
