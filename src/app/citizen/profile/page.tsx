@@ -29,7 +29,7 @@ export default function ProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle>My Progress</CardTitle>
-          <CardDescription>Your journey to becoming a top EcoWise contributor.</CardDescription>
+          <CardDescription>Your journey to becoming a top Eco Vision contributor.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">

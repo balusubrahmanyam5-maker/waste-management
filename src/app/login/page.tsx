@@ -13,7 +13,7 @@ export default function LoginPage() {
           <Link href="/" className="mb-4 flex items-center gap-2" prefetch={false}>
             <EcoWiseLogo className="h-12 w-12 text-primary" />
           </Link>
-          <h1 className="text-3xl font-bold font-headline">Welcome to EcoWise</h1>
+          <h1 className="text-3xl font-bold font-headline">Welcome to Eco Vision</h1>
           <p className="text-muted-foreground">Sign in to manage and report waste.</p>
         </div>
         <LoginForm />

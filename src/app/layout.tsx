@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'EcoWise System',
+  title: 'Eco Vision System',
   description: 'An intelligent system for urban waste management.',
 };
 

@@ -51,7 +51,7 @@ export function DashboardShell({ children, navItems, userName, userRole }: Dashb
             <div className="flex items-center gap-2">
               <EcoWiseLogo className="size-8 text-primary" />
               <span className="font-headline text-xl font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-                EcoWise
+                Eco Vision
               </span>
             </div>
           </SidebarHeader>

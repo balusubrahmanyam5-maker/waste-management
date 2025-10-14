@@ -33,7 +33,7 @@ export default function LandingPage() {
       <header className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
           <EcoWiseLogo className="h-8 w-8 text-primary" />
-          <span className="font-headline text-2xl font-semibold text-primary">EcoWise</span>
+          <span className="font-headline text-2xl font-semibold text-primary">Eco Vision</span>
         </Link>
         <nav className="flex items-center gap-4">
           <Button variant="ghost" asChild>
@@ -63,7 +63,7 @@ export default function LandingPage() {
                 Building a Greener Tomorrow, One Report at a Time
               </h1>
               <p className="mx-auto mt-6 max-w-3xl text-lg text-foreground/80 md:text-xl">
-                Join the EcoWise movement. Use AI to classify waste, help optimize city services, and earn rewards for
+                Join the Eco Vision movement. Use AI to classify waste, help optimize city services, and earn rewards for
                 making your community cleaner.
               </p>
               <div className="mt-8">
@@ -84,7 +84,7 @@ export default function LandingPage() {
                 Smarter Waste Management for a Sustainable Future
               </h2>
               <p className="mt-4 text-foreground/80 md:text-lg">
-                EcoWise leverages cutting-edge technology to transform urban waste management, making it more efficient,
+                Eco Vision leverages cutting-edge technology to transform urban waste management, making it more efficient,
                 data-driven, and community-focused.
               </p>
             </div>
@@ -109,9 +109,9 @@ export default function LandingPage() {
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 md:flex-row md:px-6">
           <div className="flex items-center gap-2">
             <EcoWiseLogo className="h-6 w-6 text-primary" />
-            <span className="font-headline text-lg font-semibold text-primary">EcoWise</span>
+            <span className="font-headline text-lg font-semibold text-primary">Eco Vision</span>
           </div>
-          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} EcoWise System. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Eco Vision System. All rights reserved.</p>
         </div>
       </footer>
     </div>
