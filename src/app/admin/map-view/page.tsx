@@ -9,6 +9,29 @@ import { MapPin } from 'lucide-react';
 
 const geoData = {
   states: [
+    { name: 'California', districts: [
+      { name: 'Los Angeles County', cities: [
+        { name: 'Los Angeles', areas: ['Downtown', 'Hollywood', 'Venice'] },
+        { name: 'Santa Monica', areas: ['Main Street', 'Mid-City'] }
+      ]},
+      { name: 'San Francisco County', cities: [
+        { name: 'San Francisco', areas: ['Mission District', 'SOMA', 'Haight-Ashbury'] }
+      ]}
+    ]},
+    { name: 'Texas', districts: [
+      { name: 'Harris County', cities: [
+        { name: 'Houston', areas: ['Downtown', 'Midtown', 'Galleria'] }
+      ]},
+      { name: 'Travis County', cities: [
+        { name: 'Austin', areas: ['Downtown', 'South Congress', 'East Austin'] }
+      ]}
+    ]},
+    { name: 'Florida', districts: [
+      { name: 'Miami-Dade County', cities: [
+        { name: 'Miami', areas: ['Downtown', 'Wynwood', 'South Beach'] },
+        { name: 'Miami Beach', areas: ['North Beach', 'Mid-Beach'] }
+      ]}
+    ]},
     { name: 'State A', districts: [
       { name: 'District A1', cities: [
         { name: 'City A1a', areas: ['Area 1', 'Area 2'] },
