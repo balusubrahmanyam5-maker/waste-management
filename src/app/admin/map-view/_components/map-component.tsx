@@ -61,8 +61,7 @@ export function MapComponent() {
         type: 'report',
         status: 'Overflowing Bin',
     };
-    const newReports = [...userReports, newReport];
-    setUserReports(newReports);
+    setUserReports(prevReports => [...prevReports, newReport]);
     setActiveMarker(newReport);
   };
 
