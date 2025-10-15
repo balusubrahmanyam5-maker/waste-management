@@ -32,13 +32,13 @@
     --chart-5: 27 87% 67%;
     
     /* Custom sidebar colors */
-    --sidebar-background: 220 15% 11%;
-    --sidebar-foreground: 215 20% 75%;
+    --sidebar-background: 140 80% 10%;
+    --sidebar-foreground: 140 10% 85%;
     --sidebar-primary: 145 65% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 18%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 220 15% 20%;
+    --sidebar-accent: 140 70% 15%;
+    --sidebar-accent-foreground: 140 10% 90%;
+    --sidebar-border: 140 70% 20%;
     --sidebar-ring: 145 65% 55%;
   }
 
@@ -70,13 +70,13 @@
     --chart-5: 27 87% 67%;
 
     /* Custom sidebar colors for Eco Vision Dark */
-    --sidebar-background: 220 15% 10%;
-    --sidebar-foreground: 215 20% 75%;
+    --sidebar-background: 140 80% 10%;
+    --sidebar-foreground: 140 10% 85%;
     --sidebar-primary: 145 65% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 22%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 220 15% 20%;
+    --sidebar-accent: 140 70% 15%;
+    --sidebar-accent-foreground: 140 10% 90%;
+    --sidebar-border: 140 70% 20%;
     --sidebar-ring: 145 65% 55%;
   }
 }
