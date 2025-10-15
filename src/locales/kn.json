@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+            "wasteManagement": "ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ",
+            "analytics": "AI-ಚಾಲಿತ ತ್ಯಾಜ್ಯ ವಿಶ್ಲೇషణ",
+            "workerPerformance": "ಕೆಲಸಗಾರರ ಕಾರ್ಯಕ್ಷಮತೆ",
+            "mapView": "ನಕ್ಷೆ ವೀಕ್ಷಣೆ",
+            "reportWaste": "ತ್ಯಾಜ್ಯವನ್ನು ವರದಿ ಮಾಡಿ",
+            "myReports": "ನನ್ನ ವರದಿಗಳು",
+            "profileAndRewards": "ಪ್ರೊಫైల్ અને પુરસ્ಕಾರಗಳು"
+        }
+    },
+    "roles": {
+        "administrator": "ನಿರ್ವಾಹಕರು",
+        "citizen": "ನಾಗರಿಕ"
+    }
+}

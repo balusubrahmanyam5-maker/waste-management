@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "ড্যাশবোর্ড",
+            "wasteManagement": "বর্জ্য ব্যবস্থাপনা",
+            "analytics": "এআই-চালিত বর্জ্য বিশ্লেষণ",
+            "workerPerformance": "কর্মী কর্মক্ষমতা",
+            "mapView": "মানচিত্র দেখুন",
+            "reportWaste": "বর্জ্য প্রতিবেদন করুন",
+            "myReports": "আমার প্রতিবেদন",
+            "profileAndRewards": "প্রোফাইল এবং পুরস্কার"
+        }
+    },
+    "roles": {
+        "administrator": "প্রশাসক",
+        "citizen": "নাগরিক"
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+            "wasteManagement": "ਕੂੜਾ ਪ੍ਰਬੰਧਨ",
+            "analytics": "ਏਆਈ-ਸੰਚਾਲਿਤ ਕੂੜਾ ਵਿਸ਼ਲੇਸ਼ਣ",
+            "workerPerformance": "ਕਰਮਚਾਰੀ ਪ੍ਰਦਰਸ਼ਨ",
+            "mapView": "ਨਕਸ਼ਾ ਦ੍ਰਿਸ਼",
+            "reportWaste": "ਕੂੜੇ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
+            "myReports": "ਮੇਰੀਆਂ ਰਿਪੋਰਟਾਂ",
+            "profileAndRewards": "ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਇਨਾਮ"
+        }
+    },
+    "roles": {
+        "administrator": "ਪ੍ਰਬੰਧक",
+        "citizen": "ਨਾਗਰਿਕ"
+    }
+}

@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "ഡാഷ്ബോർഡ്",
+            "wasteManagement": "മാലിന്യ സംസ്കരണം",
+            "analytics": "AI-പവർഡ് വേസ്റ്റ് അനലിറ്റിക്സ്",
+            "workerPerformance": "ജീവനക്കാരുടെ പ്രകടനം",
+            "mapView": "മാപ്പ് കാഴ്ച",
+            "reportWaste": "മാലിന്യം റിപ്പോർട്ട് ചെയ്യുക",
+            "myReports": "എൻ്റെ റിപ്പോർട്ടുകൾ",
+            "profileAndRewards": "പ്രൊഫൈലും റിവാർഡുകളും"
+        }
+    },
+    "roles": {
+        "administrator": "അഡ്മിനിസ്ട്രേറ്റർ",
+        "citizen": "పౌరుడు"
+    }
+}

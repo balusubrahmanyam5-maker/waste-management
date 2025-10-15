@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "डैशबोर्ड",
+            "wasteManagement": "अपशिष्ट प्रबंधन",
+            "analytics": "एआई-संचालित अपशिष्ट विश्लेषण",
+            "workerPerformance": "कार्यकर्ता प्रदर्शन",
+            "mapView": "मानचित्र दृश्य",
+            "reportWaste": "अपशिष्ट की रिपोर्ट करें",
+            "myReports": "मेरी रिपोर्ट",
+            "profileAndRewards": "प्रोफ़ाइल और पुरस्कार"
+        }
+    },
+    "roles": {
+        "administrator": "प्रशासक",
+        "citizen": "नागरिक"
+    }
+}

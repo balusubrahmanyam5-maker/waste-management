@@ -5,8 +5,14 @@ import React, { createContext, useState, useEffect, useCallback } from 'react';
 import en from '@/locales/en.json';
 import ta from '@/locales/ta.json';
 import te from '@/locales/te.json';
+import hi from '@/locales/hi.json';
+import ml from '@/locales/ml.json';
+import kn from '@/locales/kn.json';
+import mr from '@/locales/mr.json';
+import bn from '@/locales/bn.json';
+import pa from '@/locales/pa.json';
 
-const translations: { [key: string]: any } = { en, ta, te };
+const translations: { [key: string]: any } = { en, ta, te, hi, ml, kn, mr, bn, pa };
 
 type LanguageContextType = {
   language: string;

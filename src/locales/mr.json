@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "डॅशबोर्ड",
+            "wasteManagement": "कचरा व्यवस्थापन",
+            "analytics": "एआय-चालित कचरा विश्लेषण",
+            "workerPerformance": "कामगार कामगिरी",
+            "mapView": " नकाशा दृश्य",
+            "reportWaste": "कचरा तक्रार करा",
+            "myReports": "माझे अहवाल",
+            "profileAndRewards": "प्रोफाइल आणि पुरस्कार"
+        }
+    },
+    "roles": {
+        "administrator": "प्रशासक",
+        "citizen": "नागरिक"
+    }
+}

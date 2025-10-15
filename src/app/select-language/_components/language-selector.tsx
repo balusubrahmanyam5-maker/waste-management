@@ -13,6 +13,8 @@ const languages = [
   { code: 'ml', name: 'Malayalam' },
   { code: 'kn', name: 'Kannada' },
   { code: 'mr', name: 'Marathi' },
+  { code: 'bn', name: 'Bengali' },
+  { code: 'pa', name: 'Punjabi' },
 ];
 
 export function LanguageSelector() {
