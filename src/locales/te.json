@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "డాష్‌బోర్డ్",
+            "wasteManagement": "వ్యర్థ పదార్థాల నిర్వహణ",
+            "analytics": "AI- ఆధారిత వ్యర్థ విశ్లేషణ",
+            "workerPerformance": "కార్మికుల పనితీరు",
+            "mapView": "మ్యాప్ వీక్షణ",
+            "reportWaste": "వ్యర్థాలను నివేదించండి",
+            "myReports": "నా నివేదికలు",
+            "profileAndRewards": "ప్రొఫైల్ & రివార్డులు"
+        }
+    },
+    "roles": {
+        "administrator": "నిర్వాహకుడు",
+        "citizen": "పౌరుడు"
+    }
+}

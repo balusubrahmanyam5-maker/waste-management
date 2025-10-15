@@ -4,8 +4,9 @@
 import React, { createContext, useState, useEffect, useCallback } from 'react';
 import en from '@/locales/en.json';
 import ta from '@/locales/ta.json';
+import te from '@/locales/te.json';
 
-const translations: { [key: string]: any } = { en, ta };
+const translations: { [key: string]: any } = { en, ta, te };
 
 type LanguageContextType = {
   language: string;
