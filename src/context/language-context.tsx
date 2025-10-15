@@ -41,19 +41,32 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
 
   const t = useCallback((key: string): string => {
     const keys = key.split('.');
-    let result = translations[language];
-    for (const k of keys) {
-      result = result?.[k];
-      if (result === undefined) {
-        // Fallback to English if translation is not found
-        let fallbackResult = translations['en'];
-        for (const fk of keys) {
-            fallbackResult = fallbackResult?.[fk];
+    
+    const getTranslation = (lang: string) => {
+      let result = translations[lang];
+      for (const k of keys) {
+        result = result?.[k];
+        if (result === undefined) {
+          return undefined;
         }
-        return fallbackResult || key;
+      }
+      return result;
+    }
+
+    const translated = getTranslation(language);
+    if (translated !== undefined) {
+      return translated;
+    }
+
+    // Fallback to English
+    if (language !== 'en') {
+      const fallback = getTranslation('en');
+      if (fallback !== undefined) {
+        return fallback;
       }
     }
-    return result || key;
+
+    return key;
   }, [language]);
 
   return (
