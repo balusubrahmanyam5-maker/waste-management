@@ -28,11 +28,11 @@ export async function handleLogin(credentials: z.infer<typeof loginSchema>): Pro
   }
 
   if (role === 'admin') {
-    return { success: true, role: 'admin', redirectPath: '/admin/dashboard' };
+    return { success: true, role: 'admin', redirectPath: `/select-language?role=admin` };
   }
 
   if (role === 'citizen') {
-    return { success: true, role: 'citizen', redirectPath: '/citizen/dashboard' };
+    return { success: true, role: 'citizen', redirectPath: `/select-language?role=citizen` };
   }
   
   return { success: false, error: "Invalid role specified." };

@@ -12,34 +12,32 @@ import { Label } from "@/components/ui/label";
 import { Loader2, UserCog, User, ArrowLeft } from "lucide-react";
 import { handleLogin } from "../actions";
 
-type LoginStep = 'roleSelection' | 'adminCredentials' | 'citizenCredentials';
+type LoginStep = 'roleSelection' | 'credentials';
 
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [loginStep, setLoginStep] = useState<LoginStep>('roleSelection');
+  const [selectedRole, setSelectedRole] = useState<'admin' | 'citizen' | null>(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   function onRoleSelect(role: 'admin' | 'citizen') {
-    if (role === 'admin') {
-      setLoginStep('adminCredentials');
-    } else {
-      setLoginStep('citizenCredentials');
-    }
+    setSelectedRole(role);
+    setLoginStep('credentials');
   }
 
   function handleCredentialsSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const role = loginStep === 'adminCredentials' ? 'admin' : 'citizen';
+    if (!selectedRole) return;
     
     startTransition(async () => {
-      const result = await handleLogin({ role, username, password });
+      const result = await handleLogin({ role: selectedRole, username, password });
       if (result.success) {
         toast({
           title: "Login Successful",
-          description: "Redirecting to your dashboard...",
+          description: "Redirecting to language selection...",
         });
         router.push(result.redirectPath);
       } else {
@@ -54,6 +52,7 @@ export function LoginForm() {
   
   const handleBack = () => {
     setLoginStep('roleSelection');
+    setSelectedRole(null);
     setUsername('');
     setPassword('');
   }
@@ -87,7 +86,7 @@ export function LoginForm() {
                 <Button variant="ghost" size="icon" onClick={handleBack} className="mr-2 h-8 w-8">
                     <ArrowLeft className="h-4 w-4" />
                 </Button>
-                <h2 className="text-lg font-semibold">{loginStep === 'adminCredentials' ? 'Administrator' : 'Citizen'} Sign In</h2>
+                <h2 className="text-lg font-semibold">{selectedRole === 'admin' ? 'Administrator' : 'Citizen'} Sign In</h2>
             </div>
             <div className="space-y-2">
                 <Label htmlFor="username">Username</Label>
@@ -118,7 +117,7 @@ export function LoginForm() {
                 className="w-full" 
                 disabled={isPending || !username || !password}
             >
-              {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : (loginStep === 'adminCredentials' ? <UserCog className="mr-2 h-4 w-4" /> : <User className="mr-2 h-4 w-4" />)}
+              {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : (selectedRole === 'admin' ? <UserCog className="mr-2 h-4 w-4" /> : <User className="mr-2 h-4 w-4" />)}
               Sign In
             </Button>
           </form>
