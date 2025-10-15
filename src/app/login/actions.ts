@@ -22,12 +22,12 @@ export async function handleLogin(credentials: z.infer<typeof loginSchema>): Pro
 
   const { role, username, password } = validatedCredentials.data;
 
-  // Mock authentication logic
+  // For both admin and citizen, allow any username/password as long as they are not empty.
+  if (!username || !password) {
+    return { success: false, error: "Username and password are required." };
+  }
+
   if (role === 'admin') {
-    // For admin, allow any username/password as long as they are not empty.
-    if (!username || !password) {
-      return { success: false, error: "Username and password are required for admin login." };
-    }
     return { success: true, role: 'admin', redirectPath: '/admin/dashboard' };
   }
 

@@ -12,22 +12,30 @@ import { Label } from "@/components/ui/label";
 import { Loader2, UserCog, User, ArrowLeft } from "lucide-react";
 import { handleLogin } from "../actions";
 
+type LoginStep = 'roleSelection' | 'adminCredentials' | 'citizenCredentials';
+
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
-  const [loginStep, setLoginStep] = useState<'roleSelection' | 'adminCredentials'>('roleSelection');
+  const [loginStep, setLoginStep] = useState<LoginStep>('roleSelection');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  function onLogin(role: 'admin' | 'citizen') {
+  function onRoleSelect(role: 'admin' | 'citizen') {
     if (role === 'admin') {
       setLoginStep('adminCredentials');
-      return;
+    } else {
+      setLoginStep('citizenCredentials');
     }
+  }
+
+  function handleCredentialsSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const role = loginStep === 'adminCredentials' ? 'admin' : 'citizen';
     
     startTransition(async () => {
-      const result = await handleLogin({ role });
+      const result = await handleLogin({ role, username, password });
       if (result.success) {
         toast({
           title: "Login Successful",
@@ -43,25 +51,11 @@ export function LoginForm() {
       }
     });
   }
-
-  function handleAdminLoginSubmit(e: React.FormEvent) {
-    e.preventDefault();
-     startTransition(async () => {
-      const result = await handleLogin({ role: 'admin', username, password });
-      if (result.success) {
-        toast({
-          title: "Login Successful",
-          description: "Redirecting to your dashboard...",
-        });
-        router.push(result.redirectPath);
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Login Failed",
-          description: result.error,
-        });
-      }
-    });
+  
+  const handleBack = () => {
+    setLoginStep('roleSelection');
+    setUsername('');
+    setPassword('');
   }
 
   return (
@@ -72,7 +66,7 @@ export function LoginForm() {
               <Button 
                   className="w-full" 
                   disabled={isPending}
-                  onClick={() => onLogin('admin')}
+                  onClick={() => onRoleSelect('admin')}
               >
                 <UserCog className="mr-2 h-4 w-4" />
                 Sign in as Administrator
@@ -81,19 +75,19 @@ export function LoginForm() {
                   variant="secondary"
                   className="w-full" 
                   disabled={isPending}
-                  onClick={() => onLogin('citizen')}
+                  onClick={() => onRoleSelect('citizen')}
               >
                  <User className="mr-2 h-4 w-4" />
                 Sign in as Citizen
               </Button>
           </div>
         ) : (
-          <form onSubmit={handleAdminLoginSubmit} className="space-y-4">
+          <form onSubmit={handleCredentialsSubmit} className="space-y-4">
              <div className="flex items-center mb-4">
-                <Button variant="ghost" size="icon" onClick={() => setLoginStep('roleSelection')} className="mr-2 h-8 w-8">
+                <Button variant="ghost" size="icon" onClick={handleBack} className="mr-2 h-8 w-8">
                     <ArrowLeft className="h-4 w-4" />
                 </Button>
-                <h2 className="text-lg font-semibold">Administrator Sign In</h2>
+                <h2 className="text-lg font-semibold">{loginStep === 'adminCredentials' ? 'Administrator' : 'Citizen'} Sign In</h2>
             </div>
             <div className="space-y-2">
                 <Label htmlFor="username">Username</Label>
@@ -124,7 +118,7 @@ export function LoginForm() {
                 className="w-full" 
                 disabled={isPending || !username || !password}
             >
-              {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <UserCog className="mr-2 h-4 w-4" />}
+              {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : (loginStep === 'adminCredentials' ? <UserCog className="mr-2 h-4 w-4" /> : <User className="mr-2 h-4 w-4" />)}
               Sign In
             </Button>
           </form>
