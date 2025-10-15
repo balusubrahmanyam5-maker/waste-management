@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "Dashboard",
+            "wasteManagement": "Waste Management",
+            "analytics": "AI-Powered Waste Analytics",
+            "workerPerformance": "Worker Performance",
+            "mapView": "Map View",
+            "reportWaste": "Report Waste",
+            "myReports": "My Reports",
+            "profileAndRewards": "Profile & Rewards"
+        }
+    },
+    "roles": {
+        "administrator": "Administrator",
+        "citizen": "Citizen"
+    }
+}

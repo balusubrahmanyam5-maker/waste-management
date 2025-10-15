@@ -1,0 +1,19 @@
+
+{
+    "dashboard": {
+        "nav": {
+            "dashboard": "டாஷ்போர்டு",
+            "wasteManagement": "கழிவு மேலாண்மை",
+            "analytics": "AI-இயங்கும் கழிவு பகுப்பாய்வு",
+            "workerPerformance": "பணியாளர் செயல்திறன்",
+            "mapView": "வரைபடக் காட்சி",
+            "reportWaste": "கழிவுகளைப் புகாரளி",
+            "myReports": "என் அறிக்கைகள்",
+            "profileAndRewards": "சுயவிவரம் & வெகுமதிகள்"
+        }
+    },
+    "roles": {
+        "administrator": "நிர்வாகி",
+        "citizen": "குடிமகன்"
+    }
+}
