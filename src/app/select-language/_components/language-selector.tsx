@@ -33,7 +33,7 @@ export function LanguageSelector() {
       {languages.map((lang) => (
         <Card
           key={lang.code}
-          className="cursor-pointer transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl"
+          className="cursor-pointer bg-primary text-primary-foreground transition-transform duration-300 hover:-translate-y-2 hover:bg-primary/90 hover:shadow-xl"
           onClick={() => handleLanguageSelect(lang.code)}
         >
           <CardContent className="flex flex-col items-center justify-center p-6">
