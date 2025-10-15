@@ -1,9 +1,12 @@
+
 "use server";
 
 import { z } from "zod";
 
 const loginSchema = z.object({
   role: z.enum(['admin', 'citizen']),
+  username: z.string().optional(),
+  password: z.string().optional(),
 });
 
 type LoginResult = 
@@ -17,10 +20,14 @@ export async function handleLogin(credentials: z.infer<typeof loginSchema>): Pro
     return { success: false, error: "Invalid credentials format." };
   }
 
-  const { role } = validatedCredentials.data;
+  const { role, username, password } = validatedCredentials.data;
 
   // Mock authentication logic
   if (role === 'admin') {
+    // For admin, allow any username/password as long as they are not empty.
+    if (!username || !password) {
+      return { success: false, error: "Username and password are required for admin login." };
+    }
     return { success: true, role: 'admin', redirectPath: '/admin/dashboard' };
   }
 
