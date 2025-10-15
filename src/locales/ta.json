@@ -2,7 +2,7 @@
 {
     "dashboard": {
         "nav": {
-            "dashboard": "டாஷ்போர்டு",
+            "dashboard": "முகப்பு",
             "wasteManagement": "கழிவு மேலாண்மை",
             "analytics": "AI-இயங்கும் கழிவு பகுப்பாய்வு",
             "workerPerformance": "பணியாளர் செயல்திறன்",
